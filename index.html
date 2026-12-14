@@ -1,9 +1,1709 @@
+
+Gemini
+New chat
+Library
+Images
+Scheduled
+Students
+
+More
+New notebook
+เตรียมการสอน วท 084167 การประยุกต์ใช้โปรแกรมส าเร็จรูปส าหรับวิทยาศาสตร์การกีฬา 2(1-2-3) Software Package Using Application for Sports Science ประยุกต์ใช้โปรแกรมส าเร็จรูปเพื่อการรวบรวมข้อมูล การวิเคราะห์ข้อมูล และการ ประเมินผลข้อมูลด้านการทดสอบสมรรถภาพทางกาย ทักษะกีฬา หรือการวิจัยรวมถึงการสร้าง โปรแกรมอย่างง่ายเพื่อการประมวลผลข้อมูลทางการออกก าลังกายและกีฬา Use of software package of sports and exercise science for correct data analysis and data evaluation in physical fitness test, sports s
+บัญชีค่าวัสดุ ค่าแรง
+Digital Applications for Academic and Sports Work Management
+All notebooks
+ระบบเช็คชื่อ QR Code
+ตั้งค่า OAuth Consent Screen
+วิธีเปิด GitHub Pages
+ระบบจัดการข้อสอบแอดมิน
+อัปเดตระบบแอดมิน PE-EXAM
+ตรวจสอบระบบรหัสผ่าน
+วิธีรีเซ็ตรหัสผ่าน
+แก้ปัญหาเข้าเว็บแอปไม่ได้
+วิธีรันไฟล์ Python
+ระบบสอบออนไลน์ป้องกันการพับหน้าจอ
+ตรวจสอบและแก้ไขโค้ด Apps Script
+พร้อมช่วยเหลือต่อเนื่อง
+ออกข้อสอบวิทยาศาสตร์การกีฬาตาม Bloom
+สร้าง GIF ภาพบรรยายโปร่งใส
+วิเคราะห์เคส Ransomware รพ.สระบุรี
+ออกแบบกิจกรรมภัยคุกคามไซเบอร์ 7 กลุ่ม
+สร้างเว็บแอปด้วย Apps Script และ Sheets
+แก้ไขปัญหาการสมัครใช้งาน K2
+แนวทางและตัวอย่าง Thailand PSF
+สูตรดึงเลข 3 ตัวท้ายอัตโนมัติ
+เกณฑ์ทดสอบสมรรถภาพทางกาย กรมพลศึกษา
+การทดสอบความคล่องแคล่วว่องไวทางกาย
+ตรวจสอบและแนะนำสูตร XLOOKUP
+เมนูเด็ดผัดตีนใส่ผัก
+ตรวจสอบไฟล์ประมาณราคาและแบบก่อสร้าง
+ออกแบบกิจกรรมกลุ่มเรื่อง PDPA
+ออกแบบใบคำตอบ A4 สถิติกีฬา
+Conversation with Gemini
+ช่วยออกแบบ ระบบเช็คชื่อ ใช้ Qr code ที่ระบบสร้างขึ้นอัตโนมัติทุกครั้งที่มีการเช็คชื่อ มีอายุ 1 นาที เมื่อนักศึกษาใช้โทรศัพท์สแกนแล้วให้ตรวจสอบ gmail ของนักศึกษา เทียบกับฐานข้อมูลรายชื่อในระบบ มีหน้ารายงานผลของนักศึกษาแต่ละคน นักศึกษาสามารถตรวจสอบเวลาเรียนของตัวเองได้ อาจารย์สามารถดูรายงานเป็นรายบุคคลและภาพรวมได้
+
+การออกแบบระบบเช็คชื่อผ่าน Dynamic QR Code ที่ยืนยันตัวตนด้วย Gmail (Google OAuth) สามารถแบ่งโครงสร้างการออกแบบออกเป็น 4 ส่วนหลัก เพื่อให้ระบบมีความปลอดภัย ป้องกันการทุจริต และใช้งานง่ายทั้งสำหรับอาจารย์และนักศึกษา
+
+1. สถาปัตยกรรมและเทคโนโลยีที่แนะนำ (Tech Stack)
+Frontend (Web App): Next.js (React) หรือ Vue.js — รองรับการแสดงผลบนมือถือ (Responsive) ได้ดีมาก ทำให้นักศึกษาสแกนแล้วเปิดผ่านเบราว์เซอร์ได้ทันทีโดยไม่ต้องลงแอปเพิ่ม
+
+Backend & API: Node.js (Express/NestJS) หรือ Python (FastAPI) — จัดการ Logic การสร้าง Token ของ QR Code และการตรวจสอบสิทธิ์
+
+Database: PostgreSQL หรือ Firebase Firestore — เก็บข้อมูลรายชื่อ เวลาเรียน และประวัติการเช็คชื่อ
+
+Authentication: Google OAuth 2.0 (ใช้ Firebase Auth หรือ NextAuth.js) — ดึงค่า email ที่ยืนยันตัวตนแล้วจากบัญชี Google ของนักศึกษาโดยตรง ไม่สามารถปลอมแปลงอีเมลได้
+
+2. การออกแบบฐานข้อมูล (Database Schema)
+โครงสร้างตารางหลักที่จำเป็นในระบบ:
+
+ชื่อตาราง	คอลัมน์สำคัญ	คำอธิบาย
+users	id, email, student_id, full_name, role (teacher/student)	เก็บข้อมูลผู้ใช้งานทั้งหมด โดยใช้อีเมล @gmail.com หรืออีเมลมหาวิทยาลัยเป็นคีย์หลักในการเทียบ
+courses	id, course_code, course_name, teacher_id, late_threshold_mins	ข้อมูลรายวิชา และเกณฑ์กำหนดเวลา "มาสาย" (เช่น เกิน 15 นาทีถือว่าสาย)
+enrollments	id, course_id, student_email	รายชื่อนักศึกษาที่ลงทะเบียนเรียนในแต่ละวิชา (ใช้เทียบสิทธิ์ตอนสแกน)
+attendance_sessions	id, course_id, created_at, expires_at, active_token	เก็บข้อมูลการเปิดเช็คชื่อในแต่ละคาบเรียน พร้อมรหัส Token ปัจจุบันและเวลาหมดอายุ
+attendance_records	id, session_id, student_email, scanned_at, status (present/late), device_fingerprint	บันทึกประวัติการเช็คชื่อจริงของนักศึกษาแต่ละคนในคาบนั้นๆ
+3. ขั้นตอนการทำงานของระบบ (System Workflow)
+ก. ฝั่งอาจารย์: การสร้าง QR Code อายุ 1 นาที (Dynamic QR Code)
+เปิดคาบเรียน: อาจารย์กดปุ่ม "เริ่มเช็คชื่อ" ระบบจะสร้าง session_id ของคาบเรียนนั้นขึ้นมา
+
+สร้าง Token แบบหมุนเวียน (Auto-Refresh):
+
+Backend สร้างรหัสสุ่ม (เช่น JWT หรือ UUID) ที่มีอายุ 60 วินาที ผูกกับ session_id
+
+หน้าจอของอาจารย์จะแสดง QR Code ที่มีลิงก์รูปแบบ: [https://yourdomain.com/checkin?session=123&token=XYZ](https://yourdomain.com/checkin?session=123&token=XYZ)
+
+กลไกการรีเฟรช: ตั้งเวลาให้หน้าจออาจารย์ขอ Token ใหม่จาก Server ทุกๆ 45–50 วินาที (หรือครบ 60 วินาที) เพื่อให้ QR Code เปลี่ยนใหม่ตลอดเวลา ลดปัญหาการถ่ายรูป QR Code ส่งต่อให้เพื่อนที่ไม่ได้เข้าเรียน
+
+เผื่อเวลา (Grace Period): แนะนำให้ตั้งอายุ Token ที่ฝั่ง Server จริงๆ ไว้ที่ 65–70 วินาที (เผื่อเวลาให้นักศึกษาที่สแกนในวินาทีที่ 58 และกำลังรอหน้าเว็บโหลดล็อกอิน Gmail)
+
+ข. ฝั่งนักศึกษา: การสแกนและตรวจสอบสิทธิ์
+สแกน QR Code: นักศึกษาใช้กล้องมือถือสแกน ระบบจะเปิดหน้าเว็บเช็คชื่อ
+
+ตรวจสอบ Token: ระบบเช็กว่า token ตรงกับปัจจุบันและยังไม่หมดอายุ (now() <= expires_at) หากหมดอายุให้แจ้งเตือน "QR Code หมดอายุ กรุณาสแกนใหม่"
+
+ยืนยันตัวตนด้วย Google (Gmail):
+
+ระบบบังคับให้กด "Sign in with Google" (หากเคยล็อกอินค้างไว้ในเบราว์เซอร์ ระบบจะดึงข้อมูลให้อัตโนมัติใน 1-2 วินาที)
+
+ระบบรับค่า email ที่ผ่านการรับรองจาก Google มา
+
+ตรวจสอบรายชื่อ (Validation):
+
+นำ email ไปค้นหาในตาราง enrollments ของวิชานั้น
+
+กรณีไม่พบอีเมล: แจ้งเตือน "ไม่พบรายชื่อของคุณในวิชานี้ (กรุณาตรวจสอบว่าใช้อีเมลที่ลงทะเบียนไว้หรือไม่)"
+
+กรณีพบอีเมล: ตรวจสอบว่าเช็คชื่อซ้ำในคาบนี้หรือไม่ หากยังไม่เคย ระบบจะบันทึกลงตาราง attendance_records พร้อมประทับเวลา (scanned_at) และคำนวณสถานะ (ตรงเวลา / มาสาย)
+
+มาตรการป้องกันการฝากสแกนเพิ่มเติม:
+
+1 เครื่อง ต่อ 1 บัญชี: เก็บค่า device_fingerprint หรือ localStorage ในเบราว์เซอร์ของมือถือเครื่องนั้น เพื่อป้องกันไม่ให้นักศึกษา 1 คน กด Logout แล้ว Login อีเมลเพื่อนเพื่อสแกนซ้ำจากมือถือเครื่องเดิม
+
+Geolocation (ตัวเลือกเสริม): เช็กพิกัด GPS ของมือถือเทียบกับพิกัดห้องเรียนในรัศมี 50–100 เมตร
+
+4. การออกแบบหน้ารายงานผล (Dashboard & Reports)
+สำหรับนักศึกษา (Student Portal)
+สรุปภาพรวมรายวิชา: แสดงการ์ดรายวิชาที่ลงเรียน พร้อมแถบเปอร์เซ็นต์การเข้าเรียน (เช่น เข้าเรียน 85% - ผ่านเกณฑ์ / ต่ำกว่า 80% - เสี่ยงหมดสิทธิ์สอบ)
+
+ตารางประวัติการเข้าเรียนรายบุคคล: แสดงวันที่, เวลาที่เปิดให้สแกน, เวลาที่นักศึกษาสแกนจริง และป้ายสถานะสี (เขียว: มาเรียน, เหลือง: สาย, แดง: ขาดเรียน)
+
+สำหรับอาจารย์ (Instructor Dashboard)
+รายงานภาพรวมรายวิชา (Course Overview):
+
+กราฟแท่งแสดงจำนวนผู้เข้าเรียนในแต่ละสัปดาห์ (ช่วยให้เห็นแนวโน้มการเข้าเรียน)
+
+รายชื่อกลุ่มเสี่ยง (Alert List) ที่ขาดเรียนเกินเกณฑ์ที่กำหนด
+
+ปุ่ม Export to Excel / CSV สำหรับนำไปคำนวณคะแนนจิตพิสัยหรือส่งฝ่ายทะเบียน
+
+รายงานรายบุคคล (Individual Student Report):
+
+ช่องค้นหาด้วยชื่อ, รหัสนักศึกษา หรือ Gmail
+
+แสดงสถิติรายคน (มาเรียน X ครั้ง, สาย Y ครั้ง, ขาด Z ครั้ง)
+
+ระบบแก้ไขสถานะด้วยตนเอง (Manual Override): ให้อาจารย์สามารถกดเปลี่ยนสถานะจาก "ขาด" เป็น "ลา" หรือ "มาเรียน" ได้ในกรณีที่นักศึกษาแบตหมด มีใบรับรองแพทย์ หรือระบบขัดข้อง
+
+หากคุณต้องการพัฒนาต่อยอด สามารถแจ้งได้ว่าต้องการเจาะลึกในส่วนใด เช่น การเขียนโค้ดตัวอย่าง (React + Firebase), การออกแบบหน้าจอ UI/UX หรือ ขั้นตอนการตั้งค่า Google OAuth ครับ
+
+ออกแบบหน้าจอ UI/UX สร้าง mocup หน้าจอ
+
+การออกแบบ UI/UX และ Mockup สำหรับระบบเช็คชื่อ Dynamic QR Code จะแบ่งออกเป็น 2 ฝั่งผู้ใช้งานหลัก คือ ฝั่งนักศึกษา (เน้น Mobile-First ใช้งานมือเดียวได้สะดวก) และ ฝั่งอาจารย์ (เน้นหน้าจอโปรเจกเตอร์ในห้องเรียนและ Dashboard วิเคราะห์ข้อมูล)
+
+1. แนวทางการออกแบบ UX/UI (Design System)
+โทนสี (Color Palette):
+
+Primary: น้ำเงินเข้ม (#1E3A8A) — สื่อถึงความเป็นสถาบันการศึกษาและความน่าเชื่อถือ
+
+Status Colors:
+
+เขียว (#10B981) — มาเรียน / ผ่านเกณฑ์ / สแกนสำเร็จ
+
+เหลืองอำพัน (#F59E0B) — มาสาย / เตือนเวลาใกล้หมด / เสี่ยงขาดเรียนเกินเกณฑ์
+
+แดง (#EF4444) — ขาดเรียน / QR หมดอายุ / ไม่พบรายชื่อ
+
+Background: เทาอ่อน (#F8FAFC) — สบายตาเมื่อดูตารางข้อมูลจำนวนมาก
+
+หลักการ UX สำคัญ:
+
+Zero Friction สำหรับนักศึกษา: ลดจำนวนการคลิกให้เหลือน้อยที่สุด (สแกน 
+→
+→ กดยืนยัน Gmail 
+→
+→ จบใน 2 ขั้นตอน)
+
+High Visibility สำหรับอาจารย์: หน้าจอแสดง QR Code ต้องมีขนาดใหญ่ คอนทราสต์สูง (พื้นขาว-โค้ดดำ) และมีตัวเลขนับถอยหลังชัดเจนเพื่อให้นักศึกษาหลังห้องสแกนได้แม่นยำ
+
+2. Mockup หน้าจอฝั่งนักศึกษา (Mobile View)
+หน้าจอที่ 1: หน้าสแกนและยืนยันตัวตน (Check-in Screen)
+เมื่อนักศึกษาสแกน QR Code จากหน้าจอโปรเจกเตอร์ ระบบจะเปิดหน้าเว็บนี้ขึ้นมาทันที
+
+Plaintext
++---------------------------------------+
+|  [Logo] ระบบเช็คชื่อเข้าเรียนออนไลน์       |
++---------------------------------------+
+|                                       |
+|   วิชา: นวัตกรรมและเทคโนโลยีสารสนเทศฯ    |
+|   รหัสวิชา: พล 013159                   |
+|   คาบเรียนที่ 5 (14 ธ.ค. 2569)          |
+|                                       |
+|  +---------------------------------+  |
+|  |  ⏱️ เหลือเวลาเช็คชื่อรอบนี้: 00:42  |  |
+|  +---------------------------------+  |
+|                                       |
+|   กรุณายืนยันตัวตนด้วยบัญชี Google      |
+|   ที่ใช้ลงทะเบียนเรียนในรายวิชานี้        |
+|                                       |
+|  +---------------------------------+  |
+|  |  [G]  เข้าสู่ระบบด้วย Gmail       |  |
+|  +---------------------------------+  |
+|                                       |
+|   * ระบบจะตรวจสอบอีเมลและอุปกรณ์อัตโนมัติ  |
++---------------------------------------+
+หน้าจอที่ 2: ผลการเช็คชื่อ (Result Feedback)
+แสดงผลทันทีหลังยืนยัน Gmail สำเร็จ (หรือกรณีเกิดข้อผิดพลาด)
+
+Plaintext
+   [ กรณีสำเร็จ ]                         [ กรณีไม่ผ่านเงื่อนไข ]
++-----------------------------------+   +-----------------------------------+
+|                                   |   |                                   |
+|               ( ✓ )               |   |               ( ✕ )               |
+|         เช็คชื่อสำเร็จ!              |   |        ไม่สามารถเช็คชื่อได้          |
+|                                   |   |                                   |
+|  นายสมชาย ใจดี (รหัส 6601001)      |   |  ไม่พบอีเมล: somchai@gmail.com     |
+|  เวลาที่บันทึก: 09:04:12 น.        |   |  ในรายชื่อผู้ลงทะเบียนวิชานี้         |
+|  สถานะ: [ 🟢 มาเรียน (ตรงเวลา) ]    |   |                                   |
+|                                   |   |  [ เปลี่ยนบัญชี Gmail ลองใหม่ ]    |
+|  +-----------------------------+  |   |                                   |
+|  |   ดูสถิติการเข้าเรียนของฉัน   |  |   |                                   |
+|  +-----------------------------+  |   |                                   |
++-----------------------------------+   +-----------------------------------+
+หน้าจอที่ 3: รายงานผลการเข้าเรียนของนักศึกษา (Student Dashboard)
+Plaintext
++---------------------------------------+
+|  <- กลับ   สถิติการเข้าเรียนของฉัน      |
++---------------------------------------+
+|  นายสมชาย ใจดี | รหัส 6601001          |
+|  วิชา: พล 013159 นวัตกรรมและเทคโนโลยีฯ  |
++---------------------------------------+
+|  ภาพรวมการเข้าเรียน (เกณฑ์ขั้นต่ำ 80%)   |
+|  [████████████████░░░░]  85% (ปกติ)   |
+|                                       |
+|  +---------+  +---------+  +-------+  |
+|  | มา: 11  |  | สาย: 2  |  | ขาด: 2|  |
+|  +---------+  +---------+  +-------+  |
++---------------------------------------+
+|  ประวัติการเช็คชื่อรายคาบ                |
+|  -----------------------------------  |
+|  คาบที่ 15 | 14 ธ.ค. 69 | 09:04 น.    |
+|  สถานะ: [ 🟢 มาเรียน ]                 |
+|  -----------------------------------  |
+|  คาบที่ 14 | 07 ธ.ค. 69 | 09:22 น.    |
+|  สถานะ: [ 🟡 มาสาย ]                   |
+|  -----------------------------------  |
+|  คาบที่ 13 | 30 พ.ย. 69 | -           |
+|  สถานะ: [ 🔴 ขาดเรียน ]                |
++---------------------------------------+
+3. Mockup หน้าจอฝั่งอาจารย์ (Desktop / Projector View)
+หน้าจอที่ 4: หน้าจอเปิดเช็คชื่อสด (Live QR Projector Screen)
+ออกแบบให้เปิดเต็มหน้าจอบนโปรเจกเตอร์หน้าชั้นเรียน
+
+Plaintext
++-------------------------------------------------------------------------+
+|  วิชา: พล 013159 นวัตกรรมและเทคโนโลยีสารสนเทศฯ    |  [ สิ้นสุดการเช็คชื่อ ] |
++-------------------------------------------------------------------------+
+|                                    |                                    |
+|     สแกน QR Code เพื่อเช็คชื่อ        |   สถิติการเช็คชื่อคาบนี้ (สด)         |
+|                                    |                                    |
+|       +--------------------+       |   +-------------+  +-------------+   |
+|       |  ██ ██  ██  ██ ██  |       |   |  เช็คชื่อแล้ว  |  |   ยังไม่มา   |   |
+|       |  ██    ████    ██  |       |   |   38 / 45   |  |      7      |   |
+|       |     ████  ████     |       |   +-------------+  +-------------+   |
+|       |  ██  ██    ██  ██  |       |                                    |
+|       |  ██ ██  ██  ██ ██  |       |   รายชื่อผู้สแกนล่าสุด:               |
+|       +--------------------+       |   • 09:04:12 - นายสมชาย ใจดี (ปกติ) |
+|                                    |   • 09:04:08 - น.ส.สมหญิง รักเรียน  |
+|   🔄 QR Code จะเปลี่ยนใหม่ใน: 00:48  |   • 09:03:55 - นายวิชัย มุ่งมั่น     |
+|   [██████████████░░░░░░]           |   • 09:03:41 - น.ส.มานี มีตา       |
+|                                    |                                    |
++-------------------------------------------------------------------------+
+หน้าจอที่ 5: รายงานภาพรวมและรายบุคคล (Instructor Dashboard)
+Plaintext
++-------------------------------------------------------------------------+
+|  Dashboard รายวิชา: พล 013159                  [ + เปิดเช็คชื่อคาบใหม่ ]   |
++-------------------------------------------------------------------------+
+|  [ ภาพรวมรายวิชา ]   [ รายชื่อและสถิติรายบุคคล ]   [ ตั้งค่ารายวิชา ]      |
++-------------------------------------------------------------------------+
+|  +--------------------+  +--------------------+  +--------------------+ |
+|  | อัตราเข้าเรียนเฉลี่ย  |  | นักศึกษากลุ่มเสี่ยง   |  | จำนวนคาบที่สอนแล้ว | |
+|  |       88.5%        |  |   3 คน (< 80%)     |  |      15 คาบ       | |
+|  +--------------------+  +--------------------+  +--------------------+ |
+|                                                                         |
+|  ค้นหานักศึกษา: [ พิมพ์ชื่อ / รหัส / Gmail... ]     [ 📥 Export Excel ]    |
+|  +-------------------------------------------------------------------+  |
+|  | รหัส     | ชื่อ-สกุล       | Gmail            | มา | สาย | ขาด | %   |  |
+|  |----------|---------------|------------------|----|-----|-----|-----|  |
+|  | 6601001  | นายสมชาย ใจดี  | somchai@gmail... | 11 |  2  |  2  | 86% |  |
+|  | 6601002  | น.ส.สมหญิง ... | somying@gmail... | 15 |  0  |  0  |100% |  |
+|  | 6601003  | นายมานะ ...    | mana@gmail...    |  8 |  1  |  6  | 60%⚠️|  |
+|  +-------------------------------------------------------------------+  |
+|  * คลิกที่แถวรายชื่อเพื่อดูประวัติรายวัน หรือกดแก้ไขสถานะ (เช่น เปลี่ยน ขาด -> ลา)    |
++-------------------------------------------------------------------------+
+4. รายละเอียด UX Micro-interactions ที่ช่วยให้ระบบสมบูรณ์
+แถบ Progress Bar นับถอยหลังบน QR Code: นอกจากตัวเลขวินาที ควรมีแถบสีวิ่งลดลงเรื่อยๆ เมื่อเหลือ 10 วินาทีสุดท้าย แถบจะเปลี่ยนเป็นสีเหลือง/แดง เพื่อเตือนให้นักศึกษาที่กำลังยกมือถือขึ้นรอจังหวะรีเฟรชรอบถัดไป จะได้ไม่สแกนค้างคาในช่วงรอยต่อ
+
+การแจ้งเตือนสถานะ Real-time ฝั่งอาจารย์: เมื่อนักศึกษาสแกนผ่าน รายชื่อจะเด้งขึ้นมาด้านขวาของหน้าจอโปรเจกเตอร์ทันที นักศึกษาจะเห็นชื่อตัวเองขึ้นบนจอ ทำให้ไม่ต้องเดินมาถามอาจารย์ซ้ำว่า "อาจารย์ครับ ชื่อผมเข้าหรือยังครับ"
+
+ปุ่ม Manual Override ในตารางอาจารย์: ในหน้ารายละเอียดรายบุคคลของอาจารย์ ควรมี Dropdown เล็กๆ ข้างสถานะแต่ละคาบ (มาเรียน / สาย / ลาป่วย-ลากิจ / ขาด) เพื่อให้แก้ไขกรณีฉุกเฉินได้ทันทีโดยไม่ต้องเข้าไปแก้ในฐานข้อมูล
+
+หากต้องการให้สร้าง โค้ดต้นแบบหน้าเว็บ (HTML/Tailwind CSS หรือ React) ที่สามารถเปิดดูเป็น Mockup แบบโต้ตอบได้จริง (Interactive Prototype) สามารถแจ้งได้ทันทีครับ
+
+folder ที่เก็บข้อมูล "https://drive.google.com/drive/folders/1Gbf51sjngi1_6GceiFSM5ew-FMW-JL91?usp=drive_link" ช่วยสร้าง google sheet (ข้อมูลจำลอง 10 recoard) และสร้าง code.gs และ index.html (จะนำไปเก็บที่ github)
+
+สร้างฐานข้อมูล Google Sheet ไว้ในโฟลเดอร์ Google Drive ที่ระบุ พร้อมจัดทำไฟล์ index.html และโค้ด Code.gs สำหรับเชื่อมต่อระบบเรียบร้อยแล้ว
+
+1. ฐานข้อมูล Google Sheet (ในโฟลเดอร์ที่ระบุ)
+ระบบเช็คชื่อ_QR_Dynamic_Database
+
+Google Sheets icon
+ระบบเช็คชื่อ_QR_Dynamic_Database
+ Google Sheets 
+แท็บ Students: รายชื่อนักศึกษาจำลอง 10 คน พร้อมอีเมล @gmail.com และรหัสวิชา พล 013159
+
+แท็บ Sessions: ตารางบันทึกการเปิดเช็คชื่อ, Active_Token และเวลาหมดอายุ (Expires_At)
+
+แท็บ Attendance: บันทึกการเช็คชื่อจำลอง 10 รายการ (มาเรียน, มาสาย, ขาดเรียน) พร้อมรหัสอุปกรณ์ (Device_ID)
+
+2. ไฟล์หน้าเว็บสำหรับอัปโหลดขึ้น GitHub (index.html)
+ไฟล์หน้าเว็บสมบูรณ์แบบ Responsive (รองรับทั้งมือถือสำหรับนักศึกษาสแกนเช็คชื่อ/ดูสถิติส่วนตัว และหน้าจอคอมพิวเตอร์สำหรับอาจารย์เปิด Dynamic QR Code อายุ 1 นาที และดูรายงานภาพรวม/รายบุคคล)
+
+HTML icon
+index
+ HTML 
+3. โค้ด Backend (Code.gs) สำหรับ Google Apps Script
+เปิด Google Sheet ข้างต้น 
+→
+→ เมนู ส่วนขยาย (Extensions) > Apps Script 
+→
+→ ลบโค้ดเดิมออกทั้งหมดแล้ววางโค้ดด้านล่างนี้ (ผูก ID ของ Google Sheet ไว้ให้เรียบร้อยแล้ว):
+
+JavaScript
+// ============================================================================
+// ไฟล์: Code.gs (Google Apps Script Backend API)
+// เชื่อมต่อกับ Google Sheet: ระบบเช็คชื่อ_QR_Dynamic_Database
+// ============================================================================
+
+const SPREADSHEET_ID = '1vLQ4cvVvehhZEVvN_KKmUPkBFi0VJLFgqpFEZlMyYfw';
+const TOKEN_VALIDITY_SECONDS = 65; // อายุ Token 60 วินาที + เผื่อเวลาโหลดหน้าเว็บ 5 วินาที
+const LATE_THRESHOLD_MINUTES = 15; // เกิน 15 นาทีถือว่ามาสาย
+
+function getDb() {
+  return SpreadsheetApp.openById(SPREADSHEET_ID);
+}
+
+// รองรับการเรียก API แบบ GET (ดึงข้อมูลรายงาน / สร้าง Token QR ใหม่)
+function doGet(e) {
+  const action = e.parameter.action;
+  try {
+    if (action === 'getDashboardData') {
+      return jsonResponse(getDashboardData());
+    } else if (action === 'getStudentReport') {
+      const email = e.parameter.email;
+      return jsonResponse(getStudentReport(email));
+    } else if (action === 'refreshToken') {
+      const sessionId = e.parameter.sessionId;
+      return jsonResponse(refreshSessionToken(sessionId));
+    } else if (action === 'getActiveSession') {
+      return jsonResponse(getActiveSession());
+    }
+    return jsonResponse({ status: 'error', message: 'Invalid action' });
+  } catch (err) {
+    return jsonResponse({ status: 'error', message: err.toString() });
+  }
+}
+
+// รองรับการเรียก API แบบ POST (เปิดคาบเรียน / นักศึกษาสแกนเช็คชื่อ / อัปเดตสถานะ)
+function doPost(e) {
+  try {
+    const payload = JSON.parse(e.postData.contents);
+    const action = payload.action;
+
+    if (action === 'startSession') {
+      return jsonResponse(startNewSession(payload.courseCode));
+    } else if (action === 'closeSession') {
+      return jsonResponse(closeSession(payload.sessionId));
+    } else if (action === 'checkIn') {
+      return jsonResponse(processStudentCheckIn(payload));
+    } else if (action === 'updateStatus') {
+      return jsonResponse(updateAttendanceStatus(payload.recordId, payload.newStatus));
+    }
+    return jsonResponse({ status: 'error', message: 'Invalid POST action' });
+  } catch (err) {
+    return jsonResponse({ status: 'error', message: err.toString() });
+  }
+}
+
+function jsonResponse(data) {
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// 1. สร้างคาบเรียนใหม่ (สำหรับอาจารย์)
+function startNewSession(courseCode = 'พล 013159') {
+  const ss = getDb();
+  const sheet = ss.getSheetByName('Sessions');
+  const now = new Date();
+  const dateStr = Utilities.formatDate(now, 'Asia/Bangkok', 'yyyy-MM-dd');
+  const timeStr = Utilities.formatDate(now, 'Asia/Bangkok', 'HH:mm:ss');
+  const sessionId = 'SES-' + Utilities.formatDate(now, 'Asia/Bangkok', 'yyyyMMdd-HHmmss');
+  
+  const token = Utilities.getUuid().substring(0, 8).toUpperCase();
+  const expiresAt = new Date(now.getTime() + TOKEN_VALIDITY_SECONDS * 1000).toISOString();
+
+  // ปิดคาบเก่าที่ยังเปิดค้างอยู่ (ถ้ามี)
+  const data = sheet.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (data[i][6] === 'เปิดใช้งาน') {
+      sheet.getRange(i + 1, 7).setValue('ปิดคาบเรียน');
+    }
+  }
+
+  sheet.appendRow([sessionId, courseCode, dateStr, timeStr, token, expiresAt, 'เปิดใช้งาน']);
+  return {
+    status: 'success',
+    sessionId: sessionId,
+    courseCode: courseCode,
+    token: token,
+    expiresAt: expiresAt,
+    scannedStudents: []
+  };
+}
+
+// 2. รีเฟรช QR Token ทุก 1 นาที และดึงรายชื่อคนที่สแกนล่าสุดในคาบนั้น
+function refreshSessionToken(sessionId) {
+  const ss = getDb();
+  const sessionSheet = ss.getSheetByName('Sessions');
+  const attSheet = ss.getSheetByName('Attendance');
+  const sData = sessionSheet.getDataRange().getValues();
+  
+  let foundRow = -1;
+  for (let i = 1; i < sData.length; i++) {
+    if (sData[i][0] === sessionId) {
+      foundRow = i + 1;
+      break;
+    }
+  }
+  if (foundRow === -1) return { status: 'error', message: 'ไม่พบข้อมูลคาบเรียน' };
+
+  const now = new Date();
+  const newToken = Utilities.getUuid().substring(0, 8).toUpperCase();
+  const newExpiresAt = new Date(now.getTime() + TOKEN_VALIDITY_SECONDS * 1000).toISOString();
+
+  sessionSheet.getRange(foundRow, 5).setValue(newToken);
+  sessionSheet.getRange(foundRow, 6).setValue(newExpiresAt);
+  sessionSheet.getRange(foundRow, 7).setValue('เปิดใช้งาน');
+
+  // ดึงรายชื่อนักศึกษาที่เช็คชื่อในคาบนี้แล้ว
+  const aData = attSheet.getDataRange().getValues();
+  const scannedList = [];
+  for (let i = 1; i < aData.length; i++) {
+    if (aData[i][1] === sessionId && (aData[i][7] === 'มาเรียน' || aData[i][7] === 'มาสาย')) {
+      scannedList.push({
+        studentId: aData[i][3],
+        fullName: aData[i][4],
+        time: aData[i][6],
+        status: aData[i][7]
+      });
+    }
+  }
+
+  return {
+    status: 'success',
+    sessionId: sessionId,
+    token: newToken,
+    expiresAt: newExpiresAt,
+    scannedStudents: scannedList.reverse()
+  };
+}
+
+// ดึงคาบเรียนที่กำลังเปิดอยู่ปัจจุบัน (ถ้ามี)
+function getActiveSession() {
+  const ss = getDb();
+  const sessionSheet = ss.getSheetByName('Sessions');
+  const sData = sessionSheet.getDataRange().getValues();
+  for (let i = sData.length - 1; i >= 1; i--) {
+    if (sData[i][6] === 'เปิดใช้งาน') {
+      return refreshSessionToken(sData[i][0]);
+    }
+  }
+  return { status: 'none' };
+}
+
+// ปิดคาบเรียน และบันทึกสถานะ "ขาดเรียน" ให้นักศึกษาที่ไม่ได้สแกน
+function closeSession(sessionId) {
+  const ss = getDb();
+  const sessionSheet = ss.getSheetByName('Sessions');
+  const studentSheet = ss.getSheetByName('Students');
+  const attSheet = ss.getSheetByName('Attendance');
+
+  const sData = sessionSheet.getDataRange().getValues();
+  let sessionDate = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd');
+  for (let i = 1; i < sData.length; i++) {
+    if (sData[i][0] === sessionId) {
+      sessionSheet.getRange(i + 1, 7).setValue('ปิดคาบเรียน');
+      sessionDate = sData[i][2];
+      break;
+    }
+  }
+
+  const students = studentSheet.getDataRange().getValues();
+  const attendances = attSheet.getDataRange().getValues();
+  const checkedEmails = new Set();
+  for (let i = 1; i < attendances.length; i++) {
+    if (attendances[i][1] === sessionId) {
+      checkedEmails.add(String(attendances[i][5]).toLowerCase().trim());
+    }
+  }
+
+  for (let i = 1; i < students.length; i++) {
+    const email = String(students[i][2]).toLowerCase().trim();
+    if (email && !checkedEmails.has(email)) {
+      const recId = 'ATT-' + Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyyMMdd') + '-' + Math.floor(100 + Math.random() * 900);
+      attSheet.appendRow([recId, sessionId, sessionDate, students[i][0], students[i][1], email, '-', 'ขาดเรียน', '-']);
+    }
+  }
+
+  return { status: 'success', message: 'ปิดคาบเรียนเรียบร้อยแล้ว' };
+}
+
+// 3. ประมวลผลการสแกนเช็คชื่อของนักศึกษา (ตรวจสอบ Token + Gmail + อุปกรณ์)
+function processStudentCheckIn(payload) {
+  const { sessionId, token, email, deviceId } = payload;
+  if (!sessionId || !token || !email) {
+    return { status: 'error', message: 'ข้อมูลไม่ครบถ้วน กรุณาสแกน QR Code ใหม่อีกครั้ง' };
+  }
+
+  const cleanEmail = String(email).toLowerCase().trim();
+  const ss = getDb();
+  const sessionSheet = ss.getSheetByName('Sessions');
+  const studentSheet = ss.getSheetByName('Students');
+  const attSheet = ss.getSheetByName('Attendance');
+
+  // ตรวจสอบ Session และ Token อายุ 1 นาที
+  const sData = sessionSheet.getDataRange().getValues();
+  let sessionRow = null;
+  for (let i = 1; i < sData.length; i++) {
+    if (sData[i][0] === sessionId) {
+      sessionRow = sData[i];
+      break;
+    }
+  }
+
+  if (!sessionRow || sessionRow[6] !== 'เปิดใช้งาน') {
+    return { status: 'error', message: 'คาบเรียนนี้ปิดรับการเช็คชื่อแล้ว' };
+  }
+
+  if (String(sessionRow[4]).trim() !== String(token).trim()) {
+    return { status: 'error', message: 'QR Code ไม่ถูกต้องหรือถูกเปลี่ยนรอบแล้ว กรุณาสแกนใหม่' };
+  }
+
+  const now = new Date();
+  const expiresAt = new Date(sessionRow[5]);
+  if (now > expiresAt) {
+    return { status: 'error', message: 'QR Code หมดอายุแล้ว (เกิน 1 นาที) กรุณาสแกนรหัสใหม่บนหน้าจอ' };
+  }
+
+  // ตรวจสอบ Gmail เทียบกับฐานข้อมูลรายชื่อนักศึกษา (Students)
+  const stData = studentSheet.getDataRange().getValues();
+  let studentInfo = null;
+  for (let i = 1; i < stData.length; i++) {
+    if (String(stData[i][2]).toLowerCase().trim() === cleanEmail) {
+      studentInfo = {
+        studentId: stData[i][0],
+        fullName: stData[i][1],
+        email: cleanEmail,
+        courseCode: stData[i][3],
+        courseName: stData[i][4]
+      };
+      break;
+    }
+  }
+
+  if (!studentInfo) {
+    return {
+      status: 'error',
+      message: `ไม่พบอีเมล ${cleanEmail} ในฐานข้อมูลรายชื่อผู้ลงทะเบียนวิชานี้`
+    };
+  }
+
+  // ตรวจสอบการเช็คชื่อซ้ำ หรือการใช้มือถือเครื่องเดิมสแกนแทนเพื่อน
+  const aData = attSheet.getDataRange().getValues();
+  for (let i = 1; i < aData.length; i++) {
+    if (aData[i][1] === sessionId) {
+      if (String(aData[i][5]).toLowerCase().trim() === cleanEmail) {
+        return {
+          status: 'success',
+          alreadyChecked: true,
+          student: studentInfo,
+          scannedTime: aData[i][6],
+          attStatus: aData[i][7],
+          message: 'คุณได้เช็คชื่อในคาบเรียนนี้เรียบร้อยแล้ว'
+        };
+      }
+      if (deviceId && aData[i][8] === deviceId && aData[i][8] !== '-') {
+        return {
+          status: 'error',
+          message: 'อุปกรณ์นี้ถูกใช้เช็คชื่อไปแล้วในคาบเรียนนี้ (ไม่อนุญาตให้สแกนแทนกัน)'
+        };
+      }
+    }
+  }
+
+  // คำนวณสถานะ (มาเรียน / มาสาย)
+  const startTimeParts = String(sessionRow[3]).split(':');
+  let attStatus = 'มาเรียน';
+  if (startTimeParts.length >= 2) {
+    const startObj = new Date(now);
+    startObj.setHours(parseInt(startTimeParts[0], 10), parseInt(startTimeParts[1], 10), 0);
+    const diffMins = (now - startObj) / (1000 * 60);
+    if (diffMins > LATE_THRESHOLD_MINUTES) {
+      attStatus = 'มาสาย';
+    }
+  }
+
+  const dateStr = Utilities.formatDate(now, 'Asia/Bangkok', 'yyyy-MM-dd');
+  const timeStr = Utilities.formatDate(now, 'Asia/Bangkok', 'HH:mm:ss');
+  const recId = 'ATT-' + Utilities.formatDate(now, 'Asia/Bangkok', 'yyyyMMdd') + '-' + Math.floor(100 + Math.random() * 900);
+
+  attSheet.appendRow([
+    recId,
+    sessionId,
+    dateStr,
+    studentInfo.studentId,
+    studentInfo.fullName,
+    cleanEmail,
+    timeStr,
+    attStatus,
+    deviceId || 'WEB-BROWSER'
+  ]);
+
+  return {
+    status: 'success',
+    student: studentInfo,
+    scannedTime: timeStr,
+    attStatus: attStatus,
+    message: 'บันทึกเวลาเข้าเรียนสำเร็จ'
+  };
+}
+
+// 4. รายงานผลสำหรับนักศึกษา (ค้นหาด้วย Gmail)
+function getStudentReport(email) {
+  if (!email) return { status: 'error', message: 'กรุณาระบุอีเมล' };
+  const cleanEmail = String(email).toLowerCase().trim();
+  const ss = getDb();
+  const stData = ss.getSheetByName('Students').getDataRange().getValues();
+  const aData = ss.getSheetByName('Attendance').getDataRange().getValues();
+
+  let student = null;
+  for (let i = 1; i < stData.length; i++) {
+    if (String(stData[i][2]).toLowerCase().trim() === cleanEmail) {
+      student = {
+        studentId: stData[i][0],
+        fullName: stData[i][1],
+        email: cleanEmail,
+        courseCode: stData[i][3],
+        courseName: stData[i][4]
+      };
+      break;
+    }
+  }
+
+  if (!student) {
+    return { status: 'error', message: 'ไม่พบอีเมลนี้ในรายชื่อนักศึกษา' };
+  }
+
+  const history = [];
+  let present = 0, late = 0, absent = 0;
+
+  for (let i = 1; i < aData.length; i++) {
+    if (String(aData[i][5]).toLowerCase().trim() === cleanEmail) {
+      const st = aData[i][7];
+      if (st === 'มาเรียน') present++;
+      else if (st === 'มาสาย') late++;
+      else if (st === 'ขาดเรียน') absent++;
+
+      history.push({
+        recordId: aData[i][0],
+        sessionId: aData[i][1],
+        date: aData[i][2] instanceof Date ? Utilities.formatDate(aData[i][2], 'Asia/Bangkok', 'yyyy-MM-dd') : String(aData[i][2]),
+        time: aData[i][6],
+        status: st
+      });
+    }
+  }
+
+  const total = present + late + absent;
+  const percentage = total > 0 ? Math.round(((present + late) / total) * 100) : 100;
+
+  return {
+    status: 'success',
+    student: student,
+    summary: { present, late, absent, total, percentage },
+    history: history.reverse()
+  };
+}
+
+// 5. รายงานภาพรวมและรายบุคคลสำหรับอาจารย์
+function getDashboardData() {
+  const ss = getDb();
+  const stData = ss.getSheetByName('Students').getDataRange().getValues();
+  const aData = ss.getSheetByName('Attendance').getDataRange().getValues();
+  const sData = ss.getSheetByName('Sessions').getDataRange().getValues();
+
+  const studentMap = {};
+  for (let i = 1; i < stData.length; i++) {
+    const email = String(stData[i][2]).toLowerCase().trim();
+    if (!email) continue;
+    studentMap[email] = {
+      studentId: stData[i][0],
+      fullName: stData[i][1],
+      email: email,
+      courseCode: stData[i][3],
+      courseName: stData[i][4],
+      present: 0,
+      late: 0,
+      absent: 0,
+      records: []
+    };
+  }
+
+  for (let i = 1; i < aData.length; i++) {
+    const email = String(aData[i][5]).toLowerCase().trim();
+    if (studentMap[email]) {
+      const st = aData[i][7];
+      if (st === 'มาเรียน') studentMap[email].present++;
+      else if (st === 'มาสาย') studentMap[email].late++;
+      else if (st === 'ขาดเรียน') studentMap[email].absent++;
+
+      studentMap[email].records.push({
+        recordId: aData[i][0],
+        sessionId: aData[i][1],
+        date: aData[i][2] instanceof Date ? Utilities.formatDate(aData[i][2], 'Asia/Bangkok', 'yyyy-MM-dd') : String(aData[i][2]),
+        time: aData[i][6],
+        status: st
+      });
+    }
+  }
+
+  const studentsList = Object.values(studentMap).map(s => {
+    const total = s.present + s.late + s.absent;
+    s.total = total;
+    s.percentage = total > 0 ? Math.round(((s.present + s.late) / total) * 100) : 100;
+    return s;
+  });
+
+  const avgAttendance = studentsList.length > 0
+    ? Math.round(studentsList.reduce((acc, cur) => acc + cur.percentage, 0) / studentsList.length)
+    : 0;
+  const atRiskCount = studentsList.filter(s => s.percentage < 80).length;
+
+  return {
+    status: 'success',
+    totalSessions: Math.max(0, sData.length - 1),
+    avgAttendance: avgAttendance,
+    atRiskCount: atRiskCount,
+    students: studentsList
+  };
+}
+
+// 6. อาจารย์แก้ไขสถานะการเข้าเรียนรายบุคคล (Manual Override)
+function updateAttendanceStatus(recordId, newStatus) {
+  const ss = getDb();
+  const attSheet = ss.getSheetByName('Attendance');
+  const data = attSheet.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (data[i][0] === recordId) {
+      attSheet.getRange(i + 1, 8).setValue(newStatus);
+      return { status: 'success', message: 'อัปเดตสถานะเรียบร้อย' };
+    }
+  }
+  return { status: 'error', message: 'ไม่พบรหัสรายการ' };
+}
+4. ขั้นตอนการติดตั้งและใช้งานจริง (Deploy)
+Deploy Google Apps Script:
+
+ในหน้า Apps Script กด การทำให้ใช้งานได้ (Deploy) > รายการใหม่ (New deployment)
+
+เลือกประเภทเป็น เว็บแอป (Web app)
+
+ตั้งค่า ผู้มีสิทธิ์เข้าถึง (Who has access) เป็น ทุกคน (Anyone) แล้วกด Deploy จากนั้นคัดลอก Web App URL เก็บไว้
+
+ตั้งค่า Google Sign-In (สำหรับดึง Gmail อัตโนมัติ):
+
+เข้า Google Cloud Console 
+→
+→ สร้าง OAuth 2.0 Client ID (ประเภท Web application)
+
+เพิ่ม URL ของ GitHub Pages (เช่น [https://username.github.io](https://username.github.io)) ลงในช่อง Authorized JavaScript origins แล้วคัดลอก Client ID
+
+อัปโหลดขึ้น GitHub Pages:
+
+เปิดไฟล์ index.html แก้ไขค่าตัวแปร GAS_WEB_APP_URL และ GOOGLE_CLIENT_ID (ทั้งในแท็ก <div id="g_id_onload"> และใน <script>)
+
+นำไฟล์ index.html อัปโหลดขึ้น Repository บน GitHub และเปิดใช้งาน GitHub Pages เพื่อรับลิงก์หน้าเว็บใช้งานจริง
+
+ช่วยเติม และเขียน index.html ใหม่ "https://script.google.com/macros/s/AKfycbxTufhlmqR4aZjyukJBVBTfdFWsGcSv5UskBOhwtL4BUV_gkcldpZAGzxUvj_XmnYfp/exec"
+
+อัปเดตไฟล์ index.html โดยเชื่อมต่อกับ URL ของ Google Apps Script Web App ([https://script.google.com/macros/s/AKfycbxTufhlmqR4aZjyukJBVBTfdFWsGcSv5UskBOhwtL4BUV_gkcldpZAGzxUvj_XmnYfp/exec](https://script.google.com/macros/s/AKfycbxTufhlmqR4aZjyukJBVBTfdFWsGcSv5UskBOhwtL4BUV_gkcldpZAGzxUvj_XmnYfp/exec)) เรียบร้อยแล้ว
+
+HTML icon
+index
+ HTML 
+สิ่งที่อัปเดตและปรับปรุงในไฟล์นี้
+เชื่อมต่อระบบจริงทันที: ใส่ URL ของ Google Apps Script Web App ลงในตัวแปร GAS_WEB_APP_URL และปรับ fetch POST ให้ใช้ Content-Type: text/plain;charset=utf-8 เพื่อป้องกันปัญหา CORS เมื่อรันบน GitHub Pages
+
+ระบบจดจำอีเมลนักศึกษาบนเครื่อง (localStorage): เมื่อนักศึกษากรอกอีเมล Gmail เช็คชื่อครั้งแรก ระบบจะจำอีเมลไว้ให้อัตโนมัติสำหรับการสแกนครั้งถัดไปและการเปิดดูรายงานเวลาเรียนส่วนตัว
+
+อัปเดตยอดนักศึกษาทั้งหมดแบบไดนามิก: หน้าจอเปิดเช็คชื่อสดของอาจารย์จะดึงจำนวนนักศึกษาทั้งหมดจาก Google Sheet (Students) มาแสดงผลจริง (เช่น เช็คแล้ว X / 10 คน)
+
+รองรับทั้งการกรอก Gmail และ Google Sign-In: ซ่อนปุ่ม Google OAuth อย่างเป็นระเบียบหากยังไม่ได้ใส่ GOOGLE_CLIENT_ID เพื่อไม่ให้หน้าเว็บแสดง Error และสามารถใช้งานผ่านช่องกรอก Gmail เทียบกับฐานข้อมูลได้ทันที
+
+สามารถดาวน์โหลดไฟล์ index.html ด้านบนไปวางทับไฟล์เดิมใน GitHub Repository และทดสอบเปิดใช้งานผ่านลิงก์ GitHub Pages ได้เลยครับ
+
+ในระบบสามารถเลือกรายวิชาได้หรือไม่
+
+ในเวอร์ชันปัจจุบัน ยังไม่สามารถกดเลือกรายวิชาจากหน้าเว็บได้ครับ เนื่องจากโค้ดถูกตั้งค่าตายตัว (Hardcode) ไว้ที่วิชา พล 013159 เพียงวิชาเดียว   
+index.html
++ 1
+
+1. สถานะการทำงานของระบบปัจจุบัน
+ในฐานข้อมูล Google Sheet (Students, Sessions): มีคอลัมน์ Course_Code และ Course_Name รองรับการเก็บข้อมูลหลายรายวิชาอยู่แล้ว
+
+ในโค้ด Code.gs (Backend): ฟังก์ชัน processStudentCheckIn, getStudentReport และ getDashboardData ยังไม่ได้กรองข้อมูลตาม Course_Code (หากเพิ่มรายชื่อนักศึกษาวิชาอื่นเข้าไป ข้อมูลจะถูกนำมารวมกันทั้งหมด)
+
+ในไฟล์ index.html (Frontend): หน้าต่างเปิด QR Code และหน้า Dashboard ของอาจารย์ถูกกำหนดค่าคงที่ไว้ที่ courseCode: 'พล 013159' และไม่มีตัวเลือก (Dropdown) ให้สลับรายวิชา
+
+
+index.html
++ 1
+2. แนวทางการอัปเกรดให้รองรับ "หลายรายวิชา"
+หากต้องการใช้ระบบเดียวเช็คชื่อได้หลายรายวิชา ต้องปรับปรุง 3 จุดหลัก:
+
+เพิ่มแท็บ Courses ใน Google Sheet: เก็บ Course_Code, Course_Name และ Late_Threshold (เกณฑ์นาทีที่มาสายของแต่ละวิชา) เพื่อดึงไปสร้างเป็นเมนู Dropdown อัตโนมัติ
+
+อัปเดต Code.gs:
+
+เพิ่ม API getCourses() สำหรับส่งรายชื่อวิชาทั้งหมดไปที่หน้าเว็บ
+
+แก้ไข processStudentCheckIn ให้ตรวจสอบคู่ระหว่าง อีเมลนักศึกษา + รหัสวิชาของคาบเรียนนั้น (ป้องกันนักศึกษาวิชา A สแกนเข้าวิชา B)
+
+แก้ไข getDashboardData(courseCode) และ getStudentReport(email, courseCode) ให้แยกสถิติและรายงานตามรายวิชา
+
+อัปเดต index.html: เพิ่ม Dropdown เลือกรายวิชาที่แถบด้านบน (Navbar) เพื่อให้ทั้งอาจารย์และนักศึกษาเลือกดูรายงานหรือเปิด QR Code แยกตามรายวิชาได้
+
+หากต้องการให้ปรับแก้ Google Sheet, เขียน Code.gs และสร้าง index.html เวอร์ชันรองรับหลายรายวิชาเพิ่มเติม สามารถแจ้งได้เลยครับ
+
+ให้สามารถเลือกรายวิชาได้ ตามข้อแนะนำ
+
+อัปเกรดระบบให้รองรับ การเลือกรายวิชาได้หลายรายวิชา ครบทั้ง 3 ส่วน (ฐานข้อมูล Google Sheet, โค้ด Code.gs และหน้าเว็บ index.html) เรียบร้อยแล้ว
+
+HTML icon
+index-v3
+ HTML 
+1. สิ่งที่อัปเดตใน Google Sheet
+ระบบเช็คชื่อ_QR_Dynamic_Database
+
+
+เพิ่มแท็บ Courses: เก็บรายชื่อวิชาที่เปิดสอน (Course_Code, Course_Name, Late_Threshold_Mins, Status) โดยมีข้อมูลตัวอย่าง 2 รายวิชา คือ พล 013159 และ วท 084167 (หากต้องการเพิ่มวิชาใหม่ในอนาคต สามารถพิมพ์เพิ่มแถวในแท็บนี้ได้เลย ระบบจะดึงไปสร้างเป็นตัวเลือกให้อัตโนมัติ)
+
+เพิ่มคอลัมน์ Course_Code ในแท็บ Attendance: เพื่อแยกประวัติการสแกนเข้าเรียนของแต่ละรายวิชาออกจากกัน
+
+เพิ่มนักศึกษาตัวอย่างในวิชา วท 084167 (แท็บ Students): เพื่อรองรับกรณีนักศึกษา 1 คนลงเรียนหลายรายวิชา
+
+2. โค้ด Code.gs (ฉบับรองรับหลายรายวิชา)
+ให้นำโค้ดด้านล่างไปวางทับโค้ดเดิมทั้งหมดใน Apps Script จากนั้นกด Deploy > จัดการการทำให้ใช้งานได้ (Manage deployments) > แก้ไข (รูปดินสอ) > เลือกเวอร์ชันเป็น "เวอร์ชันใหม่ (New version)" > กด Deploy เพื่อให้ URL เดิมอัปเดตเป็นโค้ดล่าสุด:
+
+JavaScript
+// ============================================================================
+// ไฟล์: Code.gs (Google Apps Script Backend API - Multi-Course Version)
+// เชื่อมต่อกับ Google Sheet: ระบบเช็คชื่อ_QR_Dynamic_Database
+// ============================================================================
+
+const SPREADSHEET_ID = '1vLQ4cvVvehhZEVvN_KKmUPkBFi0VJLFgqpFEZlMyYfw';
+const TOKEN_VALIDITY_SECONDS = 65; // อายุ Token 60 วินาที + เผื่อเวลาโหลดหน้าเว็บ 5 วินาที
+const DEFAULT_LATE_THRESHOLD_MINS = 15; // เกณฑ์มาสายเริ่มต้น 15 นาที
+
+function getDb() {
+  return SpreadsheetApp.openById(SPREADSHEET_ID);
+}
+
+// รองรับการเรียก API แบบ GET
+function doGet(e) {
+  const action = e.parameter.action;
+  try {
+    if (action === 'getCourses') {
+      return jsonResponse(getCourses());
+    } else if (action === 'getDashboardData') {
+      const courseCode = e.parameter.courseCode || '';
+      return jsonResponse(getDashboardData(courseCode));
+    } else if (action === 'getStudentReport') {
+      const email = e.parameter.email;
+      const courseCode = e.parameter.courseCode || '';
+      return jsonResponse(getStudentReport(email, courseCode));
+    } else if (action === 'refreshToken') {
+      const sessionId = e.parameter.sessionId;
+      return jsonResponse(refreshSessionToken(sessionId));
+    } else if (action === 'getActiveSession') {
+      const courseCode = e.parameter.courseCode || '';
+      return jsonResponse(getActiveSession(courseCode));
+    }
+    return jsonResponse({ status: 'error', message: 'Invalid action' });
+  } catch (err) {
+    return jsonResponse({ status: 'error', message: err.toString() });
+  }
+}
+
+// รองรับการเรียก API แบบ POST
+function doPost(e) {
+  try {
+    const payload = JSON.parse(e.postData.contents);
+    const action = payload.action;
+
+    if (action === 'startSession') {
+      return jsonResponse(startNewSession(payload.courseCode));
+    } else if (action === 'closeSession') {
+      return jsonResponse(closeSession(payload.sessionId));
+    } else if (action === 'checkIn') {
+      return jsonResponse(processStudentCheckIn(payload));
+    } else if (action === 'updateStatus') {
+      return jsonResponse(updateAttendanceStatus(payload.recordId, payload.newStatus));
+    }
+    return jsonResponse({ status: 'error', message: 'Invalid POST action' });
+  } catch (err) {
+    return jsonResponse({ status: 'error', message: err.toString() });
+  }
+}
+
+function jsonResponse(data) {
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// 0. ดึงรายชื่อรายวิชาทั้งหมดที่เปิดสอนจากแท็บ Courses
+function getCourses() {
+  const ss = getDb();
+  const courseSheet = ss.getSheetByName('Courses');
+  if (!courseSheet) {
+    return {
+      status: 'success',
+      courses: [
+        { courseCode: 'พล 013159', courseName: 'นวัตกรรมและเทคโนโลยีสารสนเทศทางพลศึกษา', lateThreshold: 15, status: 'เปิดสอน' }
+      ]
+    };
+  }
+  const data = courseSheet.getDataRange().getValues();
+  const courses = [];
+  for (let i = 1; i < data.length; i++) {
+    const code = String(data[i][0]).trim();
+    if (!code) continue;
+    const status = String(data[i][3] || 'เปิดสอน').trim();
+    if (status === 'เปิดสอน') {
+      courses.push({
+        courseCode: code,
+        courseName: String(data[i][1]).trim(),
+        lateThreshold: Number(data[i][2]) || DEFAULT_LATE_THRESHOLD_MINS,
+        status: status
+      });
+    }
+  }
+  return { status: 'success', courses: courses };
+}
+
+// 1. สร้างคาบเรียนใหม่ตามรายวิชาที่เลือก (สำหรับอาจารย์)
+function startNewSession(courseCode) {
+  if (!courseCode) return { status: 'error', message: 'กรุณาเลือกรายวิชาก่อนเปิดเช็คชื่อ' };
+  const cleanCourse = String(courseCode).trim();
+  const ss = getDb();
+  const sheet = ss.getSheetByName('Sessions');
+  const studentSheet = ss.getSheetByName('Students');
+
+  const now = new Date();
+  const dateStr = Utilities.formatDate(now, 'Asia/Bangkok', 'yyyy-MM-dd');
+  const timeStr = Utilities.formatDate(now, 'Asia/Bangkok', 'HH:mm:ss');
+  const sessionId = 'SES-' + Utilities.formatDate(now, 'Asia/Bangkok', 'yyyyMMdd-HHmmss');
+  
+  const token = Utilities.getUuid().substring(0, 8).toUpperCase();
+  const expiresAt = new Date(now.getTime() + TOKEN_VALIDITY_SECONDS * 1000).toISOString();
+
+  // ปิดคาบเก่าของรายวิชาเดียวกันที่ยังเปิดค้างอยู่ (ถ้ามี)
+  const data = sheet.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][1]).trim() === cleanCourse && data[i][6] === 'เปิดใช้งาน') {
+      sheet.getRange(i + 1, 7).setValue('ปิดคาบเรียน');
+    }
+  }
+
+  // นับจำนวนนักศึกษาทั้งหมดที่ลงทะเบียนในวิชานี้
+  const stData = studentSheet.getDataRange().getValues();
+  let totalEnrolled = 0;
+  for (let i = 1; i < stData.length; i++) {
+    if (String(stData[i][3]).trim() === cleanCourse && stData[i][2]) {
+      totalEnrolled++;
+    }
+  }
+
+  sheet.appendRow([sessionId, cleanCourse, dateStr, timeStr, token, expiresAt, 'เปิดใช้งาน']);
+  return {
+    status: 'success',
+    sessionId: sessionId,
+    courseCode: cleanCourse,
+    token: token,
+    expiresAt: expiresAt,
+    totalEnrolled: totalEnrolled,
+    scannedStudents: []
+  };
+}
+
+// 2. รีเฟรช QR Token ทุก 1 นาที และดึงรายชื่อคนที่สแกนล่าสุดในคาบนั้น
+function refreshSessionToken(sessionId) {
+  const ss = getDb();
+  const sessionSheet = ss.getSheetByName('Sessions');
+  const attSheet = ss.getSheetByName('Attendance');
+  const studentSheet = ss.getSheetByName('Students');
+  const sData = sessionSheet.getDataRange().getValues();
+  
+  let foundRow = -1;
+  let courseCode = '';
+  for (let i = 1; i < sData.length; i++) {
+    if (sData[i][0] === sessionId) {
+      foundRow = i + 1;
+      courseCode = String(sData[i][1]).trim();
+      break;
+    }
+  }
+  if (foundRow === -1) return { status: 'error', message: 'ไม่พบข้อมูลคาบเรียน' };
+
+  const now = new Date();
+  const newToken = Utilities.getUuid().substring(0, 8).toUpperCase();
+  const newExpiresAt = new Date(now.getTime() + TOKEN_VALIDITY_SECONDS * 1000).toISOString();
+
+  sessionSheet.getRange(foundRow, 5).setValue(newToken);
+  sessionSheet.getRange(foundRow, 6).setValue(newExpiresAt);
+  sessionSheet.getRange(foundRow, 7).setValue('เปิดใช้งาน');
+
+  // นับจำนวนนักศึกษาทั้งหมดในวิชานี้
+  const stData = studentSheet.getDataRange().getValues();
+  let totalEnrolled = 0;
+  for (let i = 1; i < stData.length; i++) {
+    if (String(stData[i][3]).trim() === courseCode && stData[i][2]) {
+      totalEnrolled++;
+    }
+  }
+
+  // ดึงรายชื่อนักศึกษาที่เช็คชื่อในคาบนี้แล้ว
+  const aData = attSheet.getDataRange().getValues();
+  const scannedList = [];
+  for (let i = 1; i < aData.length; i++) {
+    if (aData[i][1] === sessionId && (aData[i][7] === 'มาเรียน' || aData[i][7] === 'มาสาย')) {
+      scannedList.push({
+        studentId: aData[i][3],
+        fullName: aData[i][4],
+        time: aData[i][6],
+        status: aData[i][7]
+      });
+    }
+  }
+
+  return {
+    status: 'success',
+    sessionId: sessionId,
+    courseCode: courseCode,
+    token: newToken,
+    expiresAt: newExpiresAt,
+    totalEnrolled: totalEnrolled,
+    scannedStudents: scannedList.reverse()
+  };
+}
+
+// ดึงคาบเรียนที่กำลังเปิดอยู่ของรายวิชาที่เลือก
+function getActiveSession(courseCode) {
+  const ss = getDb();
+  const sessionSheet = ss.getSheetByName('Sessions');
+  const sData = sessionSheet.getDataRange().getValues();
+  for (let i = sData.length - 1; i >= 1; i--) {
+    const rowCourse = String(sData[i][1]).trim();
+    if ((!courseCode || rowCourse === courseCode) && sData[i][6] === 'เปิดใช้งาน') {
+      return refreshSessionToken(sData[i][0]);
+    }
+  }
+  return { status: 'none' };
+}
+
+// ปิดคาบเรียน และบันทึกสถานะ "ขาดเรียน" เฉพาะนักศึกษาที่ลงทะเบียนในรายวิชานั้น
+function closeSession(sessionId) {
+  const ss = getDb();
+  const sessionSheet = ss.getSheetByName('Sessions');
+  const studentSheet = ss.getSheetByName('Students');
+  const attSheet = ss.getSheetByName('Attendance');
+
+  const sData = sessionSheet.getDataRange().getValues();
+  let sessionDate = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd');
+  let sessionCourse = '';
+
+  for (let i = 1; i < sData.length; i++) {
+    if (sData[i][0] === sessionId) {
+      sessionSheet.getRange(i + 1, 7).setValue('ปิดคาบเรียน');
+      sessionCourse = String(sData[i][1]).trim();
+      sessionDate = sData[i][2];
+      break;
+    }
+  }
+
+  const students = studentSheet.getDataRange().getValues();
+  const attendances = attSheet.getDataRange().getValues();
+  const checkedEmails = new Set();
+  for (let i = 1; i < attendances.length; i++) {
+    if (attendances[i][1] === sessionId) {
+      checkedEmails.add(String(attendances[i][5]).toLowerCase().trim());
+    }
+  }
+
+  for (let i = 1; i < students.length; i++) {
+    const stCourse = String(students[i][3]).trim();
+    const email = String(students[i][2]).toLowerCase().trim();
+    if (stCourse === sessionCourse && email && !checkedEmails.has(email)) {
+      const recId = 'ATT-' + Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyyMMdd') + '-' + Math.floor(100 + Math.random() * 900);
+      attSheet.appendRow([
+        recId,
+        sessionId,
+        sessionDate,
+        students[i][0],
+        students[i][1],
+        email,
+        '-',
+        'ขาดเรียน',
+        '-',
+        sessionCourse
+      ]);
+    }
+  }
+
+  return { status: 'success', message: 'ปิดคาบเรียนเรียบร้อยแล้ว' };
+}
+
+// 3. ประมวลผลการสแกนเช็คชื่อของนักศึกษา (ตรวจสอบ Token + Gmail + รายวิชา + อุปกรณ์)
+function processStudentCheckIn(payload) {
+  const { sessionId, token, email, deviceId } = payload;
+  if (!sessionId || !token || !email) {
+    return { status: 'error', message: 'ข้อมูลไม่ครบถ้วน กรุณาสแกน QR Code ใหม่อีกครั้ง' };
+  }
+
+  const cleanEmail = String(email).toLowerCase().trim();
+  const ss = getDb();
+  const sessionSheet = ss.getSheetByName('Sessions');
+  const studentSheet = ss.getSheetByName('Students');
+  const attSheet = ss.getSheetByName('Attendance');
+  const courseSheet = ss.getSheetByName('Courses');
+
+  // ตรวจสอบ Session และ Token อายุ 1 นาที
+  const sData = sessionSheet.getDataRange().getValues();
+  let sessionRow = null;
+  for (let i = 1; i < sData.length; i++) {
+    if (sData[i][0] === sessionId) {
+      sessionRow = sData[i];
+      break;
+    }
+  }
+
+  if (!sessionRow || sessionRow[6] !== 'เปิดใช้งาน') {
+    return { status: 'error', message: 'คาบเรียนนี้ปิดรับการเช็คชื่อแล้ว' };
+  }
+
+  if (String(sessionRow[4]).trim() !== String(token).trim()) {
+    return { status: 'error', message: 'QR Code ไม่ถูกต้องหรือถูกเปลี่ยนรอบแล้ว กรุณาสแกนใหม่' };
+  }
+
+  const now = new Date();
+  const expiresAt = new Date(sessionRow[5]);
+  if (now > expiresAt) {
+    return { status: 'error', message: 'QR Code หมดอายุแล้ว (เกิน 1 นาที) กรุณาสแกนรหัสใหม่บนหน้าจอ' };
+  }
+
+  const sessionCourseCode = String(sessionRow[1]).trim();
+
+  // ตรวจสอบ Gmail เทียบกับฐานข้อมูลรายชื่อนักศึกษา (Students) เฉพาะรายวิชาของคาบเรียนนี้
+  const stData = studentSheet.getDataRange().getValues();
+  let studentInfo = null;
+  for (let i = 1; i < stData.length; i++) {
+    const rowEmail = String(stData[i][2]).toLowerCase().trim();
+    const rowCourse = String(stData[i][3]).trim();
+    if (rowEmail === cleanEmail && rowCourse === sessionCourseCode) {
+      studentInfo = {
+        studentId: stData[i][0],
+        fullName: stData[i][1],
+        email: cleanEmail,
+        courseCode: rowCourse,
+        courseName: stData[i][4]
+      };
+      break;
+    }
+  }
+
+  if (!studentInfo) {
+    return {
+      status: 'error',
+      message: `ไม่พบอีเมล ${cleanEmail} ในรายชื่อผู้ลงทะเบียนเรียนวิชา ${sessionCourseCode}`
+    };
+  }
+
+  // ตรวจสอบการเช็คชื่อซ้ำ หรือการใช้มือถือเครื่องเดิมสแกนแทนเพื่อนในคาบเรียนนี้
+  const aData = attSheet.getDataRange().getValues();
+  for (let i = 1; i < aData.length; i++) {
+    if (aData[i][1] === sessionId) {
+      if (String(aData[i][5]).toLowerCase().trim() === cleanEmail) {
+        return {
+          status: 'success',
+          alreadyChecked: true,
+          student: studentInfo,
+          scannedTime: aData[i][6],
+          attStatus: aData[i][7],
+          message: 'คุณได้เช็คชื่อในคาบเรียนนี้เรียบร้อยแล้ว'
+        };
+      }
+      if (deviceId && aData[i][8] === deviceId && aData[i][8] !== '-') {
+        return {
+          status: 'error',
+          message: 'อุปกรณ์นี้ถูกใช้เช็คชื่อไปแล้วในคาบเรียนนี้ (ไม่อนุญาตให้สแกนแทนกัน)'
+        };
+      }
+    }
+  }
+
+  // ดึงเกณฑ์เวลาสายของวิชานี้จากแท็บ Courses
+  let lateThreshold = DEFAULT_LATE_THRESHOLD_MINS;
+  if (courseSheet) {
+    const cData = courseSheet.getDataRange().getValues();
+    for (let i = 1; i < cData.length; i++) {
+      if (String(cData[i][0]).trim() === sessionCourseCode) {
+        lateThreshold = Number(cData[i][2]) || DEFAULT_LATE_THRESHOLD_MINS;
+        break;
+      }
+    }
+  }
+
+  // คำนวณสถานะ (มาเรียน / มาสาย)
+  const startTimeParts = String(sessionRow[3]).split(':');
+  let attStatus = 'มาเรียน';
+  if (startTimeParts.length >= 2) {
+    const startObj = new Date(now);
+    startObj.setHours(parseInt(startTimeParts[0], 10), parseInt(startTimeParts[1], 10), 0);
+    const diffMins = (now - startObj) / (1000 * 60);
+    if (diffMins > lateThreshold) {
+      attStatus = 'มาสาย';
+    }
+  }
+
+  const dateStr = Utilities.formatDate(now, 'Asia/Bangkok', 'yyyy-MM-dd');
+  const timeStr = Utilities.formatDate(now, 'Asia/Bangkok', 'HH:mm:ss');
+  const recId = 'ATT-' + Utilities.formatDate(now, 'Asia/Bangkok', 'yyyyMMdd') + '-' + Math.floor(100 + Math.random() * 900);
+
+  attSheet.appendRow([
+    recId,
+    sessionId,
+    dateStr,
+    studentInfo.studentId,
+    studentInfo.fullName,
+    cleanEmail,
+    timeStr,
+    attStatus,
+    deviceId || 'WEB-BROWSER',
+    sessionCourseCode
+  ]);
+
+  return {
+    status: 'success',
+    student: studentInfo,
+    scannedTime: timeStr,
+    attStatus: attStatus,
+    message: `บันทึกเวลาเข้าเรียนวิชา ${sessionCourseCode} สำเร็จ`
+  };
+}
+
+// 4. รายงานผลสำหรับนักศึกษา (ค้นหาด้วย Gmail และแยกตามรายวิชา)
+function getStudentReport(email, courseCode) {
+  if (!email) return { status: 'error', message: 'กรุณาระบุอีเมล' };
+  const cleanEmail = String(email).toLowerCase().trim();
+  const cleanCourse = String(courseCode || '').trim();
+  const ss = getDb();
+  const stData = ss.getSheetByName('Students').getDataRange().getValues();
+  const aData = ss.getSheetByName('Attendance').getDataRange().getValues();
+  const sData = ss.getSheetByName('Sessions').getDataRange().getValues();
+
+  const sessionCourseMap = {};
+  for (let i = 1; i < sData.length; i++) {
+    sessionCourseMap[sData[i][0]] = String(sData[i][1]).trim();
+  }
+
+  const enrolledCourses = [];
+  let selectedStudent = null;
+
+  for (let i = 1; i < stData.length; i++) {
+    if (String(stData[i][2]).toLowerCase().trim() === cleanEmail) {
+      const cCode = String(stData[i][3]).trim();
+      const cName = String(stData[i][4]).trim();
+      enrolledCourses.push({ courseCode: cCode, courseName: cName });
+      if (!selectedStudent || (cleanCourse && cCode === cleanCourse)) {
+        selectedStudent = {
+          studentId: stData[i][0],
+          fullName: stData[i][1],
+          email: cleanEmail,
+          courseCode: cCode,
+          courseName: cName
+        };
+      }
+    }
+  }
+
+  if (!selectedStudent) {
+    return { status: 'error', message: 'ไม่พบอีเมลนี้ในรายชื่อนักศึกษาที่ลงทะเบียนเรียน' };
+  }
+
+  const targetCourse = selectedStudent.courseCode;
+  const history = [];
+  let present = 0, late = 0, absent = 0;
+
+  for (let i = 1; i < aData.length; i++) {
+    if (String(aData[i][5]).toLowerCase().trim() === cleanEmail) {
+      const recCourse = String(aData[i][9] || sessionCourseMap[aData[i][1]] || '').trim();
+      if (recCourse === targetCourse) {
+        const st = aData[i][7];
+        if (st === 'มาเรียน') present++;
+        else if (st === 'มาสาย') late++;
+        else if (st === 'ขาดเรียน') absent++;
+
+        history.push({
+          recordId: aData[i][0],
+          sessionId: aData[i][1],
+          courseCode: recCourse,
+          date: aData[i][2] instanceof Date ? Utilities.formatDate(aData[i][2], 'Asia/Bangkok', 'yyyy-MM-dd') : String(aData[i][2]),
+          time: aData[i][6],
+          status: st
+        });
+      }
+    }
+  }
+
+  const total = present + late + absent;
+  const percentage = total > 0 ? Math.round(((present + late) / total) * 100) : 100;
+
+  return {
+    status: 'success',
+    student: selectedStudent,
+    enrolledCourses: enrolledCourses,
+    summary: { present, late, absent, total, percentage },
+    history: history.reverse()
+  };
+}
+
+// 5. รายงานภาพรวมและรายบุคคลสำหรับอาจารย์ (กรองตามรายวิชาที่เลือก)
+function getDashboardData(courseCode) {
+  const cleanCourse = String(courseCode || '').trim();
+  const ss = getDb();
+  const stData = ss.getSheetByName('Students').getDataRange().getValues();
+  const aData = ss.getSheetByName('Attendance').getDataRange().getValues();
+  const sData = ss.getSheetByName('Sessions').getDataRange().getValues();
+
+  const sessionCourseMap = {};
+  let totalSessions = 0;
+  for (let i = 1; i < sData.length; i++) {
+    const sCourse = String(sData[i][1]).trim();
+    sessionCourseMap[sData[i][0]] = sCourse;
+    if (!cleanCourse || sCourse === cleanCourse) {
+      totalSessions++;
+    }
+  }
+
+  const studentMap = {};
+  for (let i = 1; i < stData.length; i++) {
+    const email = String(stData[i][2]).toLowerCase().trim();
+    const stCourse = String(stData[i][3]).trim();
+    if (!email) continue;
+    if (cleanCourse && stCourse !== cleanCourse) continue;
+
+    studentMap[email] = {
+      studentId: stData[i][0],
+      fullName: stData[i][1],
+      email: email,
+      courseCode: stCourse,
+      courseName: stData[i][4],
+      present: 0,
+      late: 0,
+      absent: 0,
+      records: []
+    };
+  }
+
+  for (let i = 1; i < aData.length; i++) {
+    const email = String(aData[i][5]).toLowerCase().trim();
+    const recCourse = String(aData[i][9] || sessionCourseMap[aData[i][1]] || '').trim();
+    if (cleanCourse && recCourse !== cleanCourse) continue;
+
+    if (studentMap[email]) {
+      const st = aData[i][7];
+      if (st === 'มาเรียน') studentMap[email].present++;
+      else if (st === 'มาสาย') studentMap[email].late++;
+      else if (st === 'ขาดเรียน') studentMap[email].absent++;
+
+      studentMap[email].records.push({
+        recordId: aData[i][0],
+        sessionId: aData[i][1],
+        courseCode: recCourse,
+        date: aData[i][2] instanceof Date ? Utilities.formatDate(aData[i][2], 'Asia/Bangkok', 'yyyy-MM-dd') : String(aData[i][2]),
+        time: aData[i][6],
+        status: st
+      });
+    }
+  }
+
+  const studentsList = Object.values(studentMap).map(s => {
+    const total = s.present + s.late + s.absent;
+    s.total = total;
+    s.percentage = total > 0 ? Math.round(((s.present + s.late) / total) * 100) : 100;
+    return s;
+  });
+
+  const avgAttendance = studentsList.length > 0
+    ? Math.round(studentsList.reduce((acc, cur) => acc + cur.percentage, 0) / studentsList.length)
+    : 0;
+  const atRiskCount = studentsList.filter(s => s.percentage < 80).length;
+
+  return {
+    status: 'success',
+    courseCode: cleanCourse,
+    totalSessions: totalSessions,
+    avgAttendance: avgAttendance,
+    atRiskCount: atRiskCount,
+    students: studentsList
+  };
+}
+
+// 6. อาจารย์แก้ไขสถานะการเข้าเรียนรายบุคคล (Manual Override)
+function updateAttendanceStatus(recordId, newStatus) {
+  const ss = getDb();
+  const attSheet = ss.getSheetByName('Attendance');
+  const data = attSheet.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (data[i][0] === recordId) {
+      attSheet.getRange(i + 1, 8).setValue(newStatus);
+      return { status: 'success', message: 'อัปเดตสถานะเรียบร้อย' };
+    }
+  }
+  return { status: 'error', message: 'ไม่พบรหัสรายการ' };
+}
+3. ความสามารถใหม่ในไฟล์ index-v3.html (เปลี่ยนชื่อเป็น index.html ก่อนอัปโหลดขึ้น GitHub)
+ฝั่งอาจารย์: มีแถบ Dropdown ด้านบนสุดสำหรับเลือกรายวิชา เมื่อเลือกวิชาแล้วทั้งหน้าจอ สร้าง QR Code อายุ 1 นาที, ยอดนักศึกษาที่ลงทะเบียนในวิชานั้น และ ตารางรายงานภาพรวม/รายบุคคล + ปุ่ม Export CSV จะสลับตามรายวิชาที่เลือกทันที
+
+ฝั่งนักศึกษา: เมื่อสแกน QR Code หน้าเว็บจะแสดงป้ายชื่อรายวิชาที่กำลังเช็คชื่อ และในหน้า "สถิติของฉัน" นักศึกษาสามารถเลือกดูประวัติการเข้าเรียนแยกตามรายวิชาที่ตนเองลงทะเบียนได้
+
+จากภาพหน้าจอจะเห็นว่าหน้าเว็บอัปโหลดขึ้นใช้งานได้แล้ว และดึงยอดรวมนักศึกษา (เช็คแล้ว 0 / 35 คน) มาแสดงได้ปกติ แต่ช่องเลือกรายวิชายังขึ้นคำว่า "กำลังโหลดรายการวิชา..." และ "รหัสวิชา: -"   
+image_872a87.png
+
+สาเหตุของอาการนี้
+ตัวเลข 35 คน มาจากฟังก์ชัน getDashboardData (ซึ่งมีอยู่ในโค้ด Code.gs เวอร์ชันเดิมอยู่แล้ว) ส่วนรายการวิชาใน Dropdown ต้องดึงมาจากฟังก์ชันใหม่ชื่อ getCourses
+เมื่อหน้าเว็บเรียก action=getCourses ไปยัง Apps Script แต่ในระบบยังเป็น Deployment เวอร์ชันเก่า (ที่ยังไม่มีฟังก์ชัน getCourses) ระบบจึงส่งค่า Invalid action กลับมา ทำให้ Dropdown ค้างอยู่ที่คำว่า "กำลังโหลดรายการวิชา..."   
+index-v3.html
++ 1
+
+วิธีแก้ไข (2 ขั้นตอน)
+ขั้นตอนที่ 1: อัปเดต Deployment ใน Google Apps Script ให้เป็น "เวอร์ชันใหม่"
+เปิดหน้าแก้ไข Google Apps Script ของโปรเจกต์นี้ ตรวจสอบว่าวางโค้ด Code.gs เวอร์ชันล่าสุด (ที่มีฟังก์ชัน getCourses()) และกดบันทึก (Ctrl + S) เรียบร้อยแล้ว   
+index-v3.html
+
+กดปุ่มสีน้ำเงินด้านขวาบน การทำให้ใช้งานได้ (Deploy) > จัดการการทำให้ใช้งานได้ (Manage deployments)
+
+คลิกที่ไอคอน รูปดินสอ (แก้ไข / Edit) ด้านขวาบนของรายการ Deployment ปัจจุบัน
+
+ในช่อง เวอร์ชัน (Version) ให้เปลี่ยนจากเลขเวอร์ชันเดิมเป็น "เวอร์ชันใหม่ (New version)" (สำคัญมาก — หากไม่เลือก New version ตัว Web App จะยังรันโค้ดเก่าแม้จะกด Save แล้ว)
+
+กดปุ่ม ทำให้ใช้งานได้ (Deploy) แล้วกดเสร็จสิ้น
+
+ขั้นตอนที่ 2: ตรวจสอบสิทธิ์แท็บ Courses ใน Google Sheet (เผื่อไว้)
+ตรวจสอบในไฟล์ Google Sheet ว่าชื่อแท็บสะกดว่า Courses ตรงตัว (C ตัวใหญ่) และมีรายวิชาในแถวที่ 2 เป็นต้นไป รวมถึงคอลัมน์ D (Status) ระบุคำว่า เปิดสอน
+
+
+index-v3.html
+เมื่อกด Deploy เป็น New version เสร็จแล้ว ให้กลับไปกด Refresh (F5) ที่หน้าเว็บ รายชื่อวิชา พล 013159 และ วท 084167 จะปรากฏขึ้นในช่อง Dropdown ทันทีครับ   
+index-v3.html
+
+จากภาพแท็บ Courses ใน Google Sheet ข้อมูลถูกต้องครบถ้วนทุกช่องแล้วครับ (ชื่อแท็บ, หัวคอลัมน์, รหัสวิชา พล 013159 และ วท 084167 รวมถึงสถานะ เปิดสอน)   
+image_877d5b.png
+
+ดังนั้น สาเหตุที่ Dropdown ในหน้าเว็บยังขึ้น "กำลังโหลดรายการวิชา..." เกิดจากฝั่ง Google Apps Script (Code.gs) ที่ยังรันโค้ดเวอร์ชันเก่าอยู่   
+image_872a87.png
+
+สิ่งที่ต้องทำเพิ่มเพียง 1 ขั้นตอนใน Google Apps Script
+เปิดโปรเจกต์ Apps Script ที่ผูกกับชีตนี้ ตรวจสอบว่าในไฟล์ Code.gs มีโค้ดเวอร์ชันล่าสุดที่มีฟังก์ชัน getCourses() อยู่ครบถ้วน แล้วกด Save (Ctrl + S)   
+index-v3.html
+
+กดปุ่ม Deploy (การทำให้ใช้งานได้) > Manage deployments (จัดการการทำให้ใช้งานได้)
+
+กดปุ่ม รูปดินสอ (Edit) ด้านขวาบน
+
+ช่อง Version (เวอร์ชัน) ให้เลือกเป็น "New version (เวอร์ชันใหม่)" (สำคัญมาก — ห้ามใช้เลขเวอร์ชันเดิม)
+
+กดปุ่ม Deploy (ทำให้ใช้งานได้)
+
+วิธีเช็กว่า Apps Script อัปเดตสำเร็จหรือยัง
+ลองเปิดลิงก์ Web App URL ของคุณต่อท้ายด้วย ?action=getCourses ในเบราว์เซอร์โดยตรง:
+[https://script.google.com/macros/s/AKfycbxTufhlmqR4aZjyukJBVBTfdFWsGcSv5UskBOhwtL4BUV_gkcldpZAGzxUvj_XmnYfp/exec?action=getCourses](https://script.google.com/macros/s/AKfycbxTufhlmqR4aZjyukJBVBTfdFWsGcSv5UskBOhwtL4BUV_gkcldpZAGzxUvj_XmnYfp/exec?action=getCourses)   
+index-v3.html
+
+หากอัปเดตสำเร็จ: หน้าจอจะแสดงข้อความ JSON รายชื่อวิชา พล 013159 และ วท 084167 ทันที และเมื่อกลับไปรีเฟรชหน้าเว็บหลัก Dropdown จะแสดงรายวิชาให้เลือกได้ปกติ   
+index-v3.html
++ 1
+
+หากยังขึ้น {"status":"error","message":"Invalid action"}: แสดงว่ายังไม่ได้กด Deploy เป็น New version ครับ   
+index-v3.html
+
+กรณีที่ ได้ใส่อีเมลของนักศึกษาไว้ในตารางแล้ว จะทำงานได้ทันทีหรือไม่
+
+ทำงานได้ทันทีโดยไม่ต้องแก้โค้ดหรือกด Deploy ใหม่ครับ
+
+เมื่อเพิ่มข้อมูลนักศึกษาลงในแท็บ Students ของ Google Sheet ระบบจะดึงข้อมูลล่าสุดไปใช้งานแบบเรียลไทม์ทันทีที่นักศึกษาสแกน QR Code หรือเมื่ออาจารย์เปิดดูหน้า Dashboard
+
+ข้อควรระวัง 4 จุดสำคัญเวลาเพิ่มรายชื่อนักศึกษาในแท็บ Students
+ต้องกรอกให้ครบทั้ง 5 คอลัมน์ (A ถึง E) ในแถวเดียวกัน:
+
+คอลัมน์ A (Student_ID): รหัสนักศึกษา
+
+คอลัมน์ B (Full_Name): ชื่อ-นามสกุล
+
+คอลัมน์ C (Email): อีเมล Gmail ของนักศึกษา (ระบบใช้ช่องนี้เป็นกุญแจหลักในการตรวจสอบตัวตน)
+
+คอลัมน์ D (Course_Code): รหัสวิชา ต้องพิมพ์ให้ตรงกับแท็บ Courses ทุกตัวอักษรรวมถึงช่องว่าง เช่น พล 013159 หรือ วท 084167 (หากพิมพ์ติดกันเป็น พล013159 ระบบจะหาไม่เจอ)
+
+คอลัมน์ E (Course_Name): ชื่อรายวิชา
+
+ระวังช่องว่างเกิน (Space) หน้า-หลังอีเมลและรหัสวิชา: แม้โค้ด Code.gs จะมีคำสั่ง .trim() ตัดช่องว่างหัว-ท้ายให้แล้ว แต่การพิมพ์ให้สะอาดตั้งแต่ต้นจะลดโอกาสผิดพลาดได้ดีที่สุด
+
+ตัวพิมพ์เล็ก-ใหญ่ในอีเมล: ระบบแปลงเป็นตัวพิมพ์เล็กทั้งหมดให้อัตโนมัติ นักศึกษาสามารถพิมพ์ตัวเล็กหรือตัวใหญ่ตอนสแกนก็ได้
+
+กรณีนักศึกษา 1 คนเรียนหลายวิชา: ให้เพิ่มแถวใหม่โดยใช้อีเมลเดิม แล้วเปลี่ยนค่าในคอลัมน์ D (Course_Code) และคอลัมน์ E (Course_Name) เป็นรหัสวิชาที่สองได้เลยครับ
+
+เงื่อนไขเดียวที่ต้องทำก่อนใช้งานจริง
+ขอเพียงแค่ในขั้นตอนก่อนหน้านี้ คุณได้อัปเดต Code.gs เวอร์ชันล่าสุดและกด Deploy > Manage deployments > Edit > เลือก "New version" > กด Deploy เรียบร้อยแล้ว หลังจากนั้นตลอดทั้งภาคการศึกษาสามารถเพิ่ม-ลบ-แก้ไขรายชื่อนักศึกษาหรือเพิ่มรายวิชาใหม่ใน Google Sheet ได้ทันทีตลอดเวลาครับ
+
+ใน https://console.cloud.google.com/ ต้องตั้งค่าหรือไม่
+
+ไม่จำเป็นต้องตั้งค่าใน Google Cloud Console ก็สามารถใช้งานระบบได้ทันทีครับ
+
+ในโค้ด index.html เวอร์ชันปัจจุบัน ระบบถูกออกแบบให้รองรับการทำงาน 2 รูปแบบ ขึ้นอยู่กับระดับการยืนยันตัวตนที่คุณต้องการ:
+
+เปรียบเทียบ 2 รูปแบบการใช้งาน
+รูปแบบการใช้งาน	ต้องตั้งค่า Google Cloud Console?	วิธีการเช็คชื่อของนักศึกษา	เหมาะสำหรับ
+1. แบบพิมพ์อีเมล Gmail ยืนยัน (ค่าเริ่มต้นปัจจุบัน)	ไม่ต้องตั้งค่า	นักศึกษาสแกน QR Code → พิมพ์อีเมล Gmail ของตนเอง → กดเช็คชื่อ ระบบจะตรวจคู่กับฐานข้อมูลในแท็บ Students และล็อกรหัสเครื่อง (Device_ID) ป้องกันการสแกนแทนกัน	ใช้งานได้ทันทีโดยไม่ต้องยุ่งกับ API Key เหมาะสำหรับเริ่มใช้งานจริงในชั้นเรียนได้เลย
+2. แบบกดปุ่ม "Sign in with Google" (OAuth 2.0)	ต้องตั้งค่า	นักศึกษากดปุ่มล็อกอินบัญชี Google บนมือถือเพื่อดึงอีเมลจากระบบ Google โดยตรง (พิมพ์อีเมลเองไม่ได้)	ต้องการความรัดกุมสูงสุด ป้องกันนักศึกษาแอบพิมพ์อีเมลของเพื่อนที่ไม่ได้มาเรียน (หากมีเวลาตั้งค่าเพิ่มภายหลัง)
+หากต้องการตั้งค่าปุ่ม "Sign in with Google" ในอนาคต (ทางเลือกเพิ่มเติม)
+หากใช้งานแบบพิมพ์อีเมลไปแล้ว และอยากอัปเกรดให้กดปุ่มล็อกอินบัญชี Google โดยตรงในภายหลัง สามารถทำได้ตามขั้นตอนนี้ใน [https://console.cloud.google.com/](https://console.cloud.google.com/):
+
+สร้างโปรเจกต์ใหม่ (New Project)
+
+ไปที่เมนู APIs & Services > OAuth consent screen เลือกประเภท External กรอกชื่อแอปและอีเมลผู้ติดต่อ แล้วกดบันทึก
+
+ไปที่เมนู Credentials > Create Credentials > OAuth client ID เลือกประเภท Web application
+
+ในช่อง Authorized JavaScript origins ให้ใส่ URL โดเมน GitHub Pages ของคุณ (เช่น [https://username.github.io](https://username.github.io) โดยไม่ต้องมี / ต่อท้าย)
+
+คัดลอกรหัส Client ID (xxxx.apps.googleusercontent.com) มาวางแทนที่คำว่า YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com ในไฟล์ index.html (มี 2 จุด) ปุ่มล็อกอิน Google จะปรากฏขึ้นมาโดยอัตโนมัติ
+
+สรุป: ในตอนนี้คุณสามารถข้าม Google Cloud Console ไปได้เลย และนำระบบไปทดสอบสแกนเช็คชื่อจริงได้ทันทีครับ
+
+ต้องการตั้งค่าปุ่ม "Sign in with Google"
+
+การตั้งค่าปุ่ม "Sign in with Google" เพื่อให้นักศึกษากดยืนยันตัวตนด้วยบัญชี Google จริง (ป้องกันการแอบพิมพ์อีเมลของเพื่อนที่ไม่ได้มาเรียน) แบ่งออกเป็น 3 ขั้นตอนหลัก ดังนี้ครับ
+
+ขั้นตอนที่ 1: สร้าง Google Client ID ใน Google Cloud Console
+เข้าไปที่เว็บไซต์ Google Cloud Console แล้วล็อกอินด้วยบัญชี Google ของคุณ
+
+สร้างโปรเจกต์ใหม่:
+
+คลิกที่ช่องเลือกโปรเจกต์บริเวณมุมซ้ายบน (ข้างโลโก้ Google Cloud) 
+→
+→ กด New Project
+
+ตั้งชื่อโปรเจกต์ เช่น Smart-Attendance-QR 
+→
+→ กด Create (รอสักครู่แล้วกดเลือกโปรเจกต์ที่เพิ่งสร้าง)
+
+ตั้งค่าหน้าจอขออนุญาต (OAuth consent screen / Google Auth Platform):
+
+เปิดเมนูแฮมเบอร์เกอร์ (
+≡
+≡) มุมซ้ายบน 
+→
+→ ไปที่ APIs & Services > OAuth consent screen (หากเป็นหน้าจอแบบใหม่จะชื่อ Google Auth Platform > Overview > Get started)
+
+กรอกข้อมูลเบื้องต้น:
+
+App name: Smart Attendance QR
+
+User support email: เลือกอีเมลของคุณ
+
+Audience / User Type: เลือก External (เพื่อให้ Gmail ทั่วไปของนักศึกษาทุกบัญชีล็อกอินได้)
+
+Contact Information: กรอกอีเมลของคุณอีกครั้ง
+
+กด Save and Continue / Create จนเสร็จสิ้น (ไม่ต้องเพิ่ม Scopes พิเศษ เพราะระบบดึงแค่อีเมลพื้นฐาน)
+
+สร้างรหัส OAuth Client ID:
+
+ไปที่เมนู APIs & Services > Credentials (หรือ Clients ในหน้า Google Auth Platform)
+
+กดปุ่ม + Create Credentials ด้านบน 
+→
+→ เลือก OAuth client ID
+
+Application type: เลือก Web application
+
+Name: ตั้งชื่อ เช่น GitHub Pages Attendance Web
+
+Authorized JavaScript origins: กด + Add URI แล้วใส่ URL หลักของเว็บ GitHub Pages ของคุณ เฉพาะชื่อโดเมนเท่านั้น (ห้ามมีชื่อไฟล์หรือเครื่องหมาย / ต่อท้าย)
+
+ตัวอย่างที่ถูกต้อง: [https://username.github.io](https://username.github.io)
+
+ตัวอย่างที่ผิด: [https://username.github.io/attendance/](https://username.github.io/attendance/) หรือ [https://username.github.io/](https://username.github.io/)
+
+กดปุ่ม Create
+
+หน้าจอจะแสดงหน้าต่าง OAuth client created ให้คัดลอกค่าในช่อง Your Client ID เก็บไว้ (จะมีลักษณะลงท้ายด้วย .apps.googleusercontent.com)
+
+ขั้นตอนที่ 2: นำ Client ID ไปใส่ในไฟล์ index.html
+เปิดไฟล์ index.html (จากไฟล์ index-v3.html ล่าสุด) แล้วค้นหาคำว่า YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com ซึ่งมีอยู่ 2 จุด และนำรหัส Client ID ที่คัดลอกมาวางแทนที่ให้ครบทั้ง 2 จุด:
+
+จุดที่ 1 (ในส่วน HTML ของปุ่ม Google Sign-In ประมาณบรรทัดที่ 60):
+
+HTML
+<div id="g_id_onload"
+     data-client_id="วางรหัส_CLIENT_ID_ของคุณที่นี่.apps.googleusercontent.com"
+     data-context="signin"
+     data-ux_mode="popup"
+     data-callback="handleGoogleCredentialResponse"
+     data-auto_prompt="false">
+</div>
+จุดที่ 2 (ในส่วน <script> ด้านล่าง ประมาณบรรทัดที่ 298):
+
+JavaScript
+const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxTufhlmqR4aZjyukJBVBTfdFWsGcSv5UskBOhwtL4BUV_gkcldpZAGzxUvj_XmnYfp/exec';
+const GOOGLE_CLIENT_ID = 'วางรหัส_CLIENT_ID_ของคุณที่นี่.apps.googleusercontent.com';
+(เมื่อเปลี่ยนค่าในจุดที่ 2 แล้ว โค้ด JavaScript จะสั่งเปิดแสดงผลปุ่ม Sign in with Google ขึ้นมาให้อัตโนมัติ)
+
+ขั้นตอนที่ 3: อัปโหลดขึ้น GitHub และแนะนำการปรับแต่งเพิ่มเติม (ทางเลือก)
+บันทึกไฟล์ index.html แล้วอัปโหลดทับไฟล์เดิมบน GitHub Repository ของคุณ (รอประมาณ 1–2 นาทีให้ GitHub Pages อัปเดต)
+
+สำคัญ — อย่าลืมเปลี่ยนสถานะแอปเป็น Production:
+
+ในหน้า OAuth consent screen / Audience ของ Google Cloud Console ให้ตรวจสอบสถานะ Publishing status หากยังเป็น Testing ให้กดปุ่ม Publish App เพื่อเปลี่ยนเป็น In production นักศึกษาทุกคนจึงจะสามารถกดล็อกอินได้โดยไม่ติดหน้าแจ้งเตือนสิทธิ์การทดสอบ
+
+หากต้องการ "ปิดช่องพิมพ์อีเมลเอง" (บังคับให้กดปุ่ม Google Sign-In เท่านั้น):
+
+เมื่อทดสอบจนมั่นใจแล้วว่าปุ่ม Sign in with Google ขึ้นและล็อกอินผ่านเรียบร้อย หากต้องการปิดช่องพิมพ์อีเมลด้านล่างเพื่อไม่ให้นักศึกษาพิมพ์อีเมลแทนกัน สามารถลบหรือซ่อนบล็อก <div class="pt-2"> (ช่องกรอกอีเมล Gmail) ในไฟล์ index.html ได้ทันทีครับ
+
+หากนักศึกษา ในตาราง มีชุดช้อมูล จะสามารถใช้ได้หรือไม่
+
+สามารถใช้งานได้สมบูรณ์และถูกต้อง 100% ครับ โครงสร้างข้อมูลในภาพตรงตามรูปแบบที่ระบบ Code.gs เวอร์ชันใหม่ต้องการทุกประการ
+
+การทำงานของข้อมูลชุดนี้ในระบบ
+1 นักศึกษา ลงเรียนหลายรายวิชา (660105001 และ 660105002):
+
+ระบบใช้การตรวจสอบคู่ระหว่าง Email + Course_Code ของคาบเรียนนั้น
+
+เมื่ออาจารย์เปิด QR Code วิชา พล 013159 แล้ว somchai.j@gmail.com สแกน ระบบจะจับคู่กับแถวที่ 1 และบันทึกเวลาเข้าเรียนเฉพาะวิชานั้น
+
+เมื่ออาจารย์สลับไปเปิด QR Code วิชา วท 084167 แล้ว somchai.j@gmail.com สแกนอีกครั้ง ระบบจะจับคู่กับแถวที่ 2 และบันทึกแยกประวัติของวิชานี้โดยไม่ปะปนกัน
+
+1 นักศึกษา ลงเรียนวิชาเดียว (660105003 – 660105005):
+
+สามารถสแกนเช็คชื่อได้เฉพาะคาบเรียนของวิชา พล 013159 เท่านั้น หากเผลอสแกน QR Code ของวิชา วท 084167 ระบบจะแจ้งเตือนทันทีว่า "ไม่พบอีเมลนี้ในรายชื่อผู้ลงทะเบียนเรียนวิชา วท 084167"
+
+หน้า "สถิติของฉัน" ของนักศึกษา:
+
+นักศึกษาอย่าง somchai.j@gmail.com และ somying.r@gmail.com จะเห็น Dropdown ให้สลับดูเปอร์เซ็นต์การเข้าเรียนของทั้ง 2 วิชาได้ ส่วนนักศึกษาคนอื่นจะเห็นเฉพาะวิชาที่ตนเองลงทะเบียน
+
+ข้อควรระวังเล็กน้อยเมื่อเพิ่มข้อมูลชุดจริง
+รหัสวิชา (Course_Code) ต้องตรงกับแท็บ Courses ทุกตัวอักษร: เช่น พล 013159 ต้องมีวรรค 1 เคาะระหว่าง พล กับ 013159 เหมือนในแท็บ Courses
+
+ห้ามมีข้อมูลซ้ำคู่เดิม (Email + Course_Code ซ้ำกัน 2 แถว): เพราะระบบจะดึงข้อมูลแถวแรกที่พบไปแสดงผลเท่านั้น
+
+ในหน้านักศึกษา ต้องไม่เห็นข้อมูลหน้าอาจารย์
+
+อัปเดตไฟล์ index-v4.html เพื่อแยกสิทธิ์การเข้าถึงและซ่อนปุ่ม/ข้อมูลส่วนของอาจารย์ออกจากหน้านักศึกษาเรียบร้อยแล้วครับ
+
+HTML icon
+index-v4
+ HTML 
+กลไกการป้องกันที่เพิ่มเข้ามาใน index-v4.html
+ซ่อนปุ่ม "สำหรับอาจารย์" และหน้าจัดการทั้งหมดโดยค่าเริ่มต้น: เมื่อนักศึกษาเปิดเว็บปกติหรือสแกน QR Code เข้ามา เมนูด้านบนจะแสดงเฉพาะปุ่ม "สแกนเช็คชื่อ" และ "สถิติของฉัน" เท่านั้น ไม่แสดงปุ่มสำหรับอาจารย์และไม่สามารถเรียกดูข้อมูลภาพรวมของห้องได้
+
+ลิงก์เข้าใช้งานเฉพาะของอาจารย์ (?role=teacher): เมื่ออาจารย์ต้องการเปิดหน้าสร้าง QR Code หรือดูรายงาน ให้เข้าผ่านลิงก์เว็บหลักต่อท้ายด้วย ?role=teacher (เช่น [https://username.github.io/repo/?role=teacher](https://username.github.io/repo/?role=teacher))
+
+ยืนยันตัวตนด้วยรหัส PIN ก่อนเข้าหน้าอาจารย์: แม้จะมีผู้ทราบลิงก์ ?role=teacher ระบบจะแสดงหน้าต่างให้กรอกรหัสผ่าน PIN (ค่าเริ่มต้นตั้งไว้ที่ 2569 แก้ไขได้ที่ตัวแปร const TEACHER_PIN ในโค้ด) หากไม่กรอกรหัสที่ถูกต้องจะไม่สามารถโหลดข้อมูลจาก Google Sheet มาแสดงได้
+
+QR Code สร้างลิงก์สะอาดสำหรับนักศึกษาโดยเฉพาะ: ตัว QR Code ที่สร้างบนหน้าจออาจารย์จะตัดพารามิเตอร์ ?role=teacher ออกอัตโนมัติ ทำให้นักศึกษาที่สแกนเข้าสู่หน้าเช็คชื่อได้เท่านั้น
+
+ขั้นตอนการอัปเดตขึ้นใช้งาน
+ดาวน์โหลดไฟล์ index-v4.html ด้านบน เปลี่ยนชื่อเป็น index.html (หากคุณใส่ GOOGLE_CLIENT_ID ไว้ในไฟล์เดิม อย่าลืมนำมาวางแทนที่ YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com ทั้ง 2 จุดก่อนอัปโหลด)
+
+อัปโหลดทับไฟล์ index.html เดิมใน GitHub Repository ของคุณ
+
+วิธีตรวจสอบความสำเร็จ:
+
+ทดสอบฝั่งนักศึกษา: เปิดลิงก์เว็บหลักปกติ (ไม่มี ?role=teacher) หรือลองสแกน QR Code ผ่านมือถือ แถบเมนูด้านบนจะต้องมีเพียงปุ่ม สแกนเช็คชื่อ และ สถิติของฉัน
+
+ทดสอบฝั่งอาจารย์: เปิดลิงก์เดิมแล้วพิมพ์ ?role=teacher ต่อท้าย URL ระบบจะแสดงกล่องให้กรอกรหัส PIN 2569 เพื่อเข้าสู่หน้าจัดการ
+
+ หากต้องการปรับแต่งสิทธิ์การใช้งานเพิ่มเติม: 
+
+ เปลี่ยนรหัส PIN อาจารย์ 
+
+ ล็อกอินอาจารย์ด้วย Google 
+
+ ซ่อนช่องพิมพ์อีเมลนักศึกษา 
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Analyzing
 <!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ระบบเช็คชื่อเข้าเรียน Dynamic QR Code (รองรับหลายรายวิชา)</title>
+  <title>ระบบเช็คชื่อเข้าเรียน Dynamic QR Code</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Prompt -->
@@ -34,7 +1734,8 @@
       <nav class="flex gap-2 text-sm">
         <button onclick="switchView('student-checkin')" id="nav-checkin" class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 transition">สแกนเช็คชื่อ</button>
         <button onclick="switchView('student-report')" id="nav-student" class="px-3 py-1.5 rounded-lg hover:bg-blue-800 transition">สถิติของฉัน</button>
-        <button onclick="switchView('teacher-dashboard')" id="nav-teacher" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-900 font-semibold hover:bg-amber-400 transition">สำหรับอาจารย์</button>
+        <!-- ปุ่มสำหรับอาจารย์ (ซ่อนอัตโนมัติในโหมดนักศึกษา) -->
+        <button onclick="requestTeacherAccess()" id="nav-teacher" class="hidden px-3 py-1.5 rounded-lg bg-amber-500 text-slate-900 font-semibold hover:bg-amber-400 transition">สำหรับอาจารย์</button>
       </nav>
     </div>
   </header>
@@ -54,13 +1755,11 @@
         </div>
 
         <div class="p-6">
-          <!-- กรณีเข้าหน้าเว็บโดยไม่ได้สแกน QR หรือไม่มีพารามิเตอร์ -->
           <div id="no-qr-warning" class="hidden mb-4 p-3 bg-slate-100 rounded-xl text-center text-sm text-slate-600">
             <p class="font-medium text-slate-800">ไม่พบรหัส QR Code จากการสแกน</p>
             <p class="text-xs mt-1">กรุณาใช้กล้องมือถือสแกน QR Code จากหน้าจอโปรเจกเตอร์ของอาจารย์</p>
           </div>
 
-          <!-- กล่องยืนยันตัวตนด้วย Google -->
           <div id="auth-box" class="text-center space-y-4">
             <p class="text-sm text-slate-600">กรุณายืนยันตัวตนด้วย <strong>Gmail</strong> ที่ใช้ลงทะเบียนเรียน ระบบจะตรวจสอบรายชื่อในรายวิชานี้และบันทึกเวลาอัตโนมัติ</p>
             
@@ -84,7 +1783,7 @@
             </div>
 
             <!-- ช่องยืนยันด้วยอีเมล Gmail -->
-            <div class="pt-2">
+            <div id="manual-email-wrapper" class="pt-2">
               <label for="student-email-input" class="block text-left text-xs font-medium text-slate-600 mb-1.5">กรอกอีเมล Gmail ที่ลงทะเบียนเรียน:</label>
               <div class="flex gap-2">
                 <input type="email" id="student-email-input" placeholder="เช่น somchai.j@gmail.com" class="flex-1 text-sm border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-800">
@@ -138,7 +1837,6 @@
       </div>
 
       <div id="student-report-content" class="hidden space-y-5">
-        <!-- ข้อมูลนักศึกษา & แถบเปอร์เซ็นต์ -->
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
           <div class="flex justify-between items-start flex-wrap gap-2">
             <div>
@@ -175,7 +1873,6 @@
           </div>
         </div>
 
-        <!-- ตารางประวัติรายคาบ -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="px-6 py-4 border-b border-slate-100 font-semibold text-slate-800">ประวัติการเช็คชื่อรายคาบ</div>
           <div class="divide-y divide-slate-100" id="st-rep-history-list"></div>
@@ -184,7 +1881,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 3: หน้าสำหรับอาจารย์ (เลือกรายวิชา + Live QR + รายงานภาพรวม)      -->
+    <!-- VIEW 3: หน้าสำหรับอาจารย์ (เข้าถึงได้เฉพาะลิงก์อาจารย์ + PIN ป้องกัน)    -->
     <!-- ===================================================================== -->
     <section id="view-teacher-dashboard" class="hidden space-y-6">
       
@@ -199,10 +1896,13 @@
             <p id="teacher-selected-course-name" class="text-sm font-bold text-slate-800">กำลังโหลดรายวิชา...</p>
           </div>
         </div>
-        <div class="w-full sm:w-auto min-w-[260px]">
-          <select id="teacher-course-select" onchange="onTeacherCourseChange()" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-blue-950 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-800">
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <select id="teacher-course-select" onchange="onTeacherCourseChange()" class="flex-1 sm:min-w-[260px] border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-blue-950 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-800">
             <option value="">กำลังโหลดรายการวิชา...</option>
           </select>
+          <button onclick="lockTeacherMode()" title="ล็อกออกจากโหมดอาจารย์" class="p-2.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl border border-slate-200 transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
         </div>
       </div>
 
@@ -227,14 +1927,12 @@
           <h3 class="text-lg font-bold text-slate-800">สแกน QR Code เพื่อเช็คชื่อเข้าเรียน</h3>
           <p class="text-xs text-slate-500 mt-1">QR Code จะเปลี่ยนใหม่โดยอัตโนมัติทุกๆ 60 วินาที</p>
 
-          <!-- กล่องแสดง QR Code -->
           <div class="my-6 p-4 bg-white border-2 border-dashed border-slate-300 rounded-2xl flex items-center justify-center min-h-[250px] min-w-[250px]">
             <div id="qrcode-container">
               <p class="text-sm text-slate-400">กดปุ่ม "เริ่มเปิดเช็คชื่อ" ด้านล่าง</p>
             </div>
           </div>
 
-          <!-- ตัวนับถอยหลัง 60 วินาที -->
           <div id="countdown-box" class="hidden w-full max-w-xs space-y-2 mb-4">
             <div class="flex justify-between text-xs font-semibold">
               <span class="text-slate-600">เปลี่ยนรหัสใหม่ใน:</span>
@@ -276,7 +1974,6 @@
 
       <!-- TAB 3.2: รายงานภาพรวมและรายบุคคลของอาจารย์ -->
       <div id="teacher-overview-panel" class="hidden space-y-6">
-        <!-- Cards สรุปตัวเลข -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
             <p class="text-xs text-slate-500">อัตราการเข้าเรียนเฉลี่ยทั้งห้อง</p>
@@ -292,7 +1989,6 @@
           </div>
         </div>
 
-        <!-- ตารางรายชื่อนักศึกษาทั้งหมด -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="p-5 border-b border-slate-100 flex flex-wrap justify-between items-center gap-3">
             <h3 id="ov-table-title" class="font-bold text-slate-800">สรุปสถิติการเข้าเรียนรายบุคคล</h3>
@@ -326,6 +2022,24 @@
 
   </main>
 
+  <!-- Modal ยืนยันรหัสผ่านอาจารย์ (PIN Modal) -->
+  <div id="teacher-pin-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4 text-center">
+      <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 mx-auto flex items-center justify-center">
+        <i data-lucide="lock" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-slate-800">ยืนยันสิทธิ์อาจารย์ผู้สอน</h3>
+        <p class="text-xs text-slate-500 mt-1">กรุณากรอกรหัสผ่าน (PIN) เพื่อเข้าสู่หน้าจัดการระบบ</p>
+      </div>
+      <input type="password" id="teacher-pin-input" onkeyup="if(event.key==='Enter') verifyTeacherPin()" placeholder="กรอกรหัส PIN" class="w-full text-center tracking-widest text-lg border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-800">
+      <div class="flex gap-2">
+        <button onclick="closePinModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-700 rounded-xl text-sm font-medium hover:bg-slate-200 transition">ยกเลิก</button>
+        <button onclick="verifyTeacherPin()" class="flex-1 py-2.5 bg-blue-900 text-white rounded-xl text-sm font-medium hover:bg-blue-800 transition">เข้าสู่ระบบ</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal ดูรายละเอียดรายบุคคลของอาจารย์ -->
   <div id="student-detail-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
@@ -344,10 +2058,11 @@
 
   <script>
     // =========================================================================
-    // การตั้งค่าเชื่อมต่อ Google Apps Script Web App
+    // การตั้งค่าเชื่อมต่อ Google Apps Script Web App & สิทธิ์อาจารย์
     // =========================================================================
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxTufhlmqR4aZjyukJBVBTfdFWsGcSv5UskBOhwtL4BUV_gkcldpZAGzxUvj_XmnYfp/exec';
     const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+    const TEACHER_PIN = '2569'; // รหัสผ่านสำหรับเข้าหน้าอาจารย์ (สามารถเปลี่ยนเลขได้ตามต้องการ)
 
     let coursesList = [];
     let selectedCourseCode = '';
@@ -355,8 +2070,8 @@
     let countdownTimer = null;
     let secondsRemaining = 60;
     let allStudentsCache = [];
+    let isTeacherUnlocked = false;
 
-    // สร้าง Device ID ประจำเครื่องป้องกันการสแกนแทนเพื่อน
     function getDeviceId() {
       let devId = localStorage.getItem('attendance_device_id');
       if (!devId) {
@@ -366,7 +2081,6 @@
       return devId;
     }
 
-    // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บ
     window.addEventListener('DOMContentLoaded', async () => {
       lucide.createIcons();
 
@@ -380,14 +2094,27 @@
         document.getElementById('student-search-email').value = savedEmail;
       }
 
-      // โหลดรายชื่อรายวิชาทั้งหมดจาก Google Sheet
       await loadCoursesList();
 
-      // ตรวจสอบพารามิเตอร์จาก URL เมื่อนักศึกษาสแกน QR Code เข้ามา
       const urlParams = new URLSearchParams(window.location.search);
       const sessionParam = urlParams.get('session');
       const tokenParam = urlParams.get('token');
       const courseParam = urlParams.get('course');
+      const roleParam = urlParams.get('role');
+
+      // ตรวจสอบโหมดการเข้าใช้งาน:
+      // 1) ถ้านักศึกษาสแกน QR Code (มี session & token) -> ซ่อนปุ่มสำหรับอาจารย์ถาวรในหน้านั้น
+      // 2) ถ้าอาจารย์เข้าผ่านลิงก์ ?role=teacher หรือเคยปลดล็อกในเครื่องนี้ -> แสดงปุ่ม "สำหรับอาจารย์"
+      const isStudentScan = Boolean(sessionParam && tokenParam);
+      if (!isStudentScan && (roleParam === 'teacher' || sessionStorage.getItem('teacher_unlocked') === 'true')) {
+        document.getElementById('nav-teacher').classList.remove('hidden');
+        if (sessionStorage.getItem('teacher_unlocked') === 'true') {
+          isTeacherUnlocked = true;
+        }
+        if (roleParam === 'teacher') {
+          requestTeacherAccess();
+        }
+      }
 
       if (courseParam) {
         selectedCourseCode = courseParam;
@@ -407,7 +2134,43 @@
       }
     });
 
-    // โหลดรายการวิชาทั้งหมดมาใส่ Dropdown
+    // =========================================================================
+    // ระบบป้องกันสิทธิ์หน้าอาจารย์ (Role Separation + PIN)
+    // =========================================================================
+    function requestTeacherAccess() {
+      if (isTeacherUnlocked) {
+        switchView('teacher-dashboard');
+        return;
+      }
+      document.getElementById('teacher-pin-input').value = '';
+      document.getElementById('teacher-pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('teacher-pin-input').focus(), 100);
+    }
+
+    function closePinModal() {
+      document.getElementById('teacher-pin-modal').classList.add('hidden');
+    }
+
+    function verifyTeacherPin() {
+      const pin = document.getElementById('teacher-pin-input').value.trim();
+      if (pin === TEACHER_PIN) {
+        isTeacherUnlocked = true;
+        sessionStorage.setItem('teacher_unlocked', 'true');
+        closePinModal();
+        switchView('teacher-dashboard');
+      } else {
+        alert('รหัส PIN ไม่ถูกต้อง');
+        document.getElementById('teacher-pin-input').value = '';
+      }
+    }
+
+    function lockTeacherMode() {
+      isTeacherUnlocked = false;
+      sessionStorage.removeItem('teacher_unlocked');
+      document.getElementById('nav-teacher').classList.add('hidden');
+      switchView('student-checkin');
+    }
+
     async function loadCoursesList() {
       try {
         const res = await fetch(`${GAS_WEB_APP_URL}?action=getCourses`);
@@ -416,13 +2179,11 @@
           coursesList = data.courses;
           selectedCourseCode = coursesList[0].courseCode;
 
-          // เติม Dropdown ฝั่งอาจารย์
           const teacherSelect = document.getElementById('teacher-course-select');
           teacherSelect.innerHTML = coursesList.map(c =>
             `<option value="${c.courseCode}">${c.courseCode} - ${c.courseName}</option>`
           ).join('');
 
-          // เติม Dropdown ฝั่งนักศึกษา (หน้าดูสถิติ)
           const studentSelect = document.getElementById('student-course-select');
           studentSelect.innerHTML = coursesList.map(c =>
             `<option value="${c.courseCode}">${c.courseCode} - ${c.courseName}</option>`
@@ -445,7 +2206,7 @@
 
     async function onTeacherCourseChange() {
       if (currentSessionId) {
-        const confirmSwitch = confirm('กำลังเปิดรับเช็คชื่ออยู่ ต้องการเปลี่ยนรายวิชาหรือไม่? (ระบบจะหยุดนับเวลาหน้าจอปัจจุบัน)');
+        const confirmSwitch = confirm('กำลังเปิดรับเช็คชื่ออยู่ ต้องการเปลี่ยนรายวิชาหรือไม่?');
         if (!confirmSwitch) {
           document.getElementById('teacher-course-select').value = selectedCourseCode;
           return;
@@ -465,8 +2226,11 @@
       await loadTeacherDashboard();
     }
 
-    // สลับหน้าจอหลัก
     function switchView(viewName) {
+      if (viewName === 'teacher-dashboard' && !isTeacherUnlocked) {
+        requestTeacherAccess();
+        return;
+      }
       ['student-checkin', 'student-report', 'teacher-dashboard'].forEach(v => {
         document.getElementById('view-' + v).classList.add('hidden');
       });
@@ -476,7 +2240,6 @@
       }
     }
 
-    // สลับแท็บในหน้าอาจารย์
     function switchTeacherTab(tab) {
       if (tab === 'qr-live') {
         document.getElementById('teacher-qr-panel').classList.remove('hidden');
@@ -517,7 +2280,7 @@
 
     async function executeCheckIn(email) {
       const urlParams = new URLSearchParams(window.location.search);
-      const sessionId = urlParams.get('session') || currentSessionId || '';
+      const sessionId = urlParams.get('session') || '';
       const token = urlParams.get('token') || '';
 
       if (!sessionId || !token) {
@@ -620,7 +2383,6 @@
           return;
         }
 
-        // อัปเดต Dropdown เฉพาะรายวิชาที่นักศึกษาคนนี้ลงทะเบียนจริง
         if (data.enrolledCourses && data.enrolledCourses.length > 0) {
           const sel = document.getElementById('student-course-select');
           sel.innerHTML = data.enrolledCourses.map(c =>
@@ -712,6 +2474,7 @@
       container.innerHTML = '';
       document.getElementById('current-token-label').textContent = token;
 
+      // QR Code จะสร้างลิงก์สะอาด (ไม่มี ?role=teacher) เพื่อให้นักศึกษาเห็นเฉพาะหน้านักศึกษาเท่านั้น
       const baseUrl = window.location.href.split('?')[0];
       const qrUrl = `${baseUrl}?course=${encodeURIComponent(courseCode)}&session=${encodeURIComponent(sessionId)}&token=${encodeURIComponent(token)}`;
 
@@ -808,6 +2571,7 @@
     }
 
     async function loadTeacherDashboard() {
+      if (!isTeacherUnlocked) return;
       try {
         const url = `${GAS_WEB_APP_URL}?action=getDashboardData&courseCode=${encodeURIComponent(selectedCourseCode)}`;
         const res = await fetch(url);
@@ -910,3 +2674,5 @@
   </script>
 </body>
 </html>
+index-v4.html
+Displaying index-v4.html.
