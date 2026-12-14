@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ระบบเช็คชื่อเข้าเรียน Dynamic QR Code</title>
+  <title>ระบบเช็คชื่อเข้าเรียน Dynamic QR Code (รองรับหลายรายวิชา)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Prompt -->
@@ -23,12 +23,12 @@
 
   <!-- Navbar -->
   <header class="bg-blue-900 text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-2">
-      <div class="flex items-center gap-2">
-        <i data-lucide="qr-code" class="w-7 h-7 text-amber-400"></i>
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="qr-code" class="w-7 h-7 text-amber-400 shrink-0"></i>
         <div>
           <h1 class="text-lg font-bold leading-tight">Smart Attendance QR</h1>
-          <p class="text-xs text-blue-200">วิชา พล 013159 นวัตกรรมและเทคโนโลยีสารสนเทศทางพลศึกษา</p>
+          <p id="header-course-subtitle" class="text-xs text-blue-200">ระบบเช็คชื่อออนไลน์แบบหลายรายวิชา</p>
         </div>
       </div>
       <nav class="flex gap-2 text-sm">
@@ -48,7 +48,7 @@
     <section id="view-student-checkin" class="max-w-md mx-auto">
       <div class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
         <div class="bg-gradient-to-r from-blue-900 to-blue-800 p-5 text-white text-center">
-          <span class="inline-block px-3 py-1 bg-blue-700/70 rounded-full text-xs mb-2">ยืนยันตัวตนผ่านบัญชี Google (Gmail)</span>
+          <span id="checkin-course-badge" class="inline-block px-3 py-1 bg-amber-400 text-slate-900 font-semibold rounded-full text-xs mb-2">กำลังโหลดรายวิชา...</span>
           <h2 class="text-xl font-bold">เช็คชื่อเข้าเรียนออนไลน์</h2>
           <p id="checkin-session-label" class="text-sm text-blue-200 mt-1">กำลังตรวจสอบข้อมูลคาบเรียน...</p>
         </div>
@@ -62,7 +62,7 @@
 
           <!-- กล่องยืนยันตัวตนด้วย Google -->
           <div id="auth-box" class="text-center space-y-4">
-            <p class="text-sm text-slate-600">กดปุ่มด้านล่างเพื่อล็อกอินด้วย <strong>Gmail</strong> ที่ใช้ลงทะเบียนเรียน ระบบจะตรวจสอบรายชื่อและบันทึกเวลาอัตโนมัติ</p>
+            <p class="text-sm text-slate-600">กรุณายืนยันตัวตนด้วย <strong>Gmail</strong> ที่ใช้ลงทะเบียนเรียน ระบบจะตรวจสอบรายชื่อในรายวิชานี้และบันทึกเวลาอัตโนมัติ</p>
             
             <!-- ปุ่ม Google Sign-In Official (แสดงเมื่อตั้งค่า GOOGLE_CLIENT_ID แล้ว) -->
             <div id="google-signin-wrapper" class="hidden flex justify-center my-2">
@@ -96,7 +96,7 @@
           <!-- สถานะกำลังประมวลผล -->
           <div id="checkin-loading" class="hidden py-8 text-center">
             <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-900 mx-auto"></div>
-            <p class="text-sm text-slate-600 mt-3">กำลังตรวจสอบ Gmail และสิทธิ์การเข้าเรียน...</p>
+            <p class="text-sm text-slate-600 mt-3">กำลังตรวจสอบ Gmail และรายชื่อในรายวิชา...</p>
           </div>
 
           <!-- ผลลัพธ์การเช็คชื่อ -->
@@ -122,14 +122,19 @@
     <!-- VIEW 2: หน้ารายงานผลการเข้าเรียนรายบุคคลของนักศึกษา                     -->
     <!-- ===================================================================== -->
     <section id="view-student-report" class="hidden max-w-2xl mx-auto space-y-5">
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-        <h2 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
           <i data-lucide="user-check" class="w-5 h-5 text-blue-800"></i> ตรวจสอบประวัติและเวลาเรียนของฉัน
         </h2>
-        <div class="flex gap-2">
-          <input type="email" id="student-search-email" placeholder="กรอก Gmail ของนักศึกษา (เช่น somchai.j@gmail.com)" class="flex-1 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-800">
-          <button onclick="loadStudentReport()" id="btn-search-student" class="bg-blue-900 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-800 transition">ค้นหา</button>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <select id="student-course-select" onchange="loadStudentReport()" class="border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-800">
+            <option value="">-- เลือกรายวิชา --</option>
+          </select>
+          <input type="email" id="student-search-email" placeholder="กรอก Gmail (เช่น somchai.j@gmail.com)" class="sm:col-span-2 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-800">
         </div>
+        <button onclick="loadStudentReport()" id="btn-search-student" class="w-full bg-blue-900 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-800 transition">
+          ดูข้อมูลการเข้าเรียน
+        </button>
       </div>
 
       <div id="student-report-content" class="hidden space-y-5">
@@ -137,6 +142,7 @@
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
           <div class="flex justify-between items-start flex-wrap gap-2">
             <div>
+              <span id="st-rep-course" class="inline-block text-xs font-semibold px-2.5 py-0.5 bg-blue-100 text-blue-900 rounded-md mb-1"></span>
               <h3 id="st-rep-name" class="text-xl font-bold text-blue-950"></h3>
               <p id="st-rep-id" class="text-sm text-slate-500"></p>
             </div>
@@ -178,9 +184,28 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 3: หน้าสำหรับอาจารย์ (Live QR 1 นาที + รายงานภาพรวม/รายบุคคล)       -->
+    <!-- VIEW 3: หน้าสำหรับอาจารย์ (เลือกรายวิชา + Live QR + รายงานภาพรวม)      -->
     <!-- ===================================================================== -->
     <section id="view-teacher-dashboard" class="hidden space-y-6">
+      
+      <!-- แถบเลือกรายวิชาสำหรับอาจารย์ -->
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 bg-blue-100 text-blue-900 rounded-xl">
+            <i data-lucide="book-open" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500">เลือกรายวิชาที่ต้องการจัดการ / เช็คชื่อ</p>
+            <p id="teacher-selected-course-name" class="text-sm font-bold text-slate-800">กำลังโหลดรายวิชา...</p>
+          </div>
+        </div>
+        <div class="w-full sm:w-auto min-w-[260px]">
+          <select id="teacher-course-select" onchange="onTeacherCourseChange()" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-blue-950 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-800">
+            <option value="">กำลังโหลดรายการวิชา...</option>
+          </select>
+        </div>
+      </div>
+
       <!-- Sub-navigation อาจารย์ -->
       <div class="flex border-b border-slate-200 bg-white rounded-t-xl px-4 pt-2 gap-6">
         <button onclick="switchTeacherTab('qr-live')" id="ttab-qr" class="pb-3 text-sm tab-active flex items-center gap-2">
@@ -195,7 +220,7 @@
       <div id="teacher-qr-panel" class="grid md:grid-cols-2 gap-6">
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col items-center text-center">
           <div class="w-full flex justify-between items-center mb-4">
-            <span class="text-xs font-semibold px-2.5 py-1 bg-blue-100 text-blue-900 rounded-md">รหัสวิชา: พล 013159</span>
+            <span id="qr-course-badge" class="text-xs font-semibold px-2.5 py-1 bg-blue-100 text-blue-900 rounded-md">รหัสวิชา: -</span>
             <span id="live-status-badge" class="text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md">ยังไม่เริ่มเช็คชื่อ</span>
           </div>
 
@@ -239,7 +264,7 @@
               <p class="text-xs text-slate-500">อัปเดตอัตโนมัติเมื่อนักศึกษาสแกนผ่าน</p>
             </div>
             <div class="bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-xl font-bold text-sm">
-              เช็คแล้ว <span id="live-scanned-count">0</span> / <span id="live-total-students">10</span> คน
+              เช็คแล้ว <span id="live-scanned-count">0</span> / <span id="live-total-students">-</span> คน
             </div>
           </div>
 
@@ -270,7 +295,7 @@
         <!-- ตารางรายชื่อนักศึกษาทั้งหมด -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="p-5 border-b border-slate-100 flex flex-wrap justify-between items-center gap-3">
-            <h3 class="font-bold text-slate-800">สรุปสถิติการเข้าเรียนรายบุคคล</h3>
+            <h3 id="ov-table-title" class="font-bold text-slate-800">สรุปสถิติการเข้าเรียนรายบุคคล</h3>
             <div class="flex gap-2">
               <input type="text" id="teacher-search-input" onkeyup="filterTeacherTable()" placeholder="ค้นหาชื่อ / รหัส / Gmail..." class="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-blue-800">
               <button onclick="exportToCSV()" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-emerald-700 transition flex items-center gap-1.5">
@@ -324,9 +349,10 @@
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxTufhlmqR4aZjyukJBVBTfdFWsGcSv5UskBOhwtL4BUV_gkcldpZAGzxUvj_XmnYfp/exec';
     const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
 
+    let coursesList = [];
+    let selectedCourseCode = '';
     let currentSessionId = null;
     let countdownTimer = null;
-    let liveSyncTimer = null;
     let secondsRemaining = 60;
     let allStudentsCache = [];
 
@@ -341,33 +367,103 @@
     }
 
     // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บ
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       lucide.createIcons();
 
-      // แสดงปุ่ม Google Sign-In เฉพาะเมื่อตั้งค่า GOOGLE_CLIENT_ID แล้ว
       if (!GOOGLE_CLIENT_ID.includes('YOUR_GOOGLE_CLIENT_ID')) {
         document.getElementById('google-signin-wrapper').classList.remove('hidden');
       }
 
-      // ดึงอีเมลที่เคยกรอกไว้ล่าสุดมาเติมให้อัตโนมัติเพื่อความสะดวก
       const savedEmail = localStorage.getItem('student_saved_email');
       if (savedEmail) {
         document.getElementById('student-email-input').value = savedEmail;
         document.getElementById('student-search-email').value = savedEmail;
       }
 
+      // โหลดรายชื่อรายวิชาทั้งหมดจาก Google Sheet
+      await loadCoursesList();
+
       // ตรวจสอบพารามิเตอร์จาก URL เมื่อนักศึกษาสแกน QR Code เข้ามา
       const urlParams = new URLSearchParams(window.location.search);
       const sessionParam = urlParams.get('session');
       const tokenParam = urlParams.get('token');
+      const courseParam = urlParams.get('course');
+
+      if (courseParam) {
+        selectedCourseCode = courseParam;
+        const found = coursesList.find(c => c.courseCode === courseParam);
+        const label = found ? `${found.courseCode} ${found.courseName}` : `รายวิชา ${courseParam}`;
+        document.getElementById('checkin-course-badge').textContent = label;
+        document.getElementById('header-course-subtitle').textContent = label;
+      } else if (coursesList.length > 0) {
+        document.getElementById('checkin-course-badge').textContent = `${coursesList[0].courseCode} ${coursesList[0].courseName}`;
+      }
 
       if (sessionParam && tokenParam) {
-        document.getElementById('checkin-session-label').textContent = `คาบเรียน: ${sessionParam}`;
+        document.getElementById('checkin-session-label').textContent = `รหัสคาบเรียน: ${sessionParam}`;
       } else {
-        document.getElementById('checkin-session-label').textContent = 'วิชา พล 013159 (พร้อมรับการสแกน)';
+        document.getElementById('checkin-session-label').textContent = 'พร้อมรับการสแกน QR Code จากหน้าชั้นเรียน';
         document.getElementById('no-qr-warning').classList.remove('hidden');
       }
     });
+
+    // โหลดรายการวิชาทั้งหมดมาใส่ Dropdown
+    async function loadCoursesList() {
+      try {
+        const res = await fetch(`${GAS_WEB_APP_URL}?action=getCourses`);
+        const data = await res.json();
+        if (data.status === 'success' && data.courses.length > 0) {
+          coursesList = data.courses;
+          selectedCourseCode = coursesList[0].courseCode;
+
+          // เติม Dropdown ฝั่งอาจารย์
+          const teacherSelect = document.getElementById('teacher-course-select');
+          teacherSelect.innerHTML = coursesList.map(c =>
+            `<option value="${c.courseCode}">${c.courseCode} - ${c.courseName}</option>`
+          ).join('');
+
+          // เติม Dropdown ฝั่งนักศึกษา (หน้าดูสถิติ)
+          const studentSelect = document.getElementById('student-course-select');
+          studentSelect.innerHTML = coursesList.map(c =>
+            `<option value="${c.courseCode}">${c.courseCode} - ${c.courseName}</option>`
+          ).join('');
+
+          updateCourseDisplayUI();
+        }
+      } catch (err) {
+        console.error('Error loading courses:', err);
+      }
+    }
+
+    function updateCourseDisplayUI() {
+      const found = coursesList.find(c => c.courseCode === selectedCourseCode);
+      const fullLabel = found ? `${found.courseCode} ${found.courseName}` : selectedCourseCode;
+      document.getElementById('teacher-selected-course-name').textContent = fullLabel;
+      document.getElementById('qr-course-badge').textContent = `รหัสวิชา: ${selectedCourseCode}`;
+      document.getElementById('ov-table-title').textContent = `สรุปสถิติการเข้าเรียนรายบุคคล (${selectedCourseCode})`;
+    }
+
+    async function onTeacherCourseChange() {
+      if (currentSessionId) {
+        const confirmSwitch = confirm('กำลังเปิดรับเช็คชื่ออยู่ ต้องการเปลี่ยนรายวิชาหรือไม่? (ระบบจะหยุดนับเวลาหน้าจอปัจจุบัน)');
+        if (!confirmSwitch) {
+          document.getElementById('teacher-course-select').value = selectedCourseCode;
+          return;
+        }
+        clearInterval(countdownTimer);
+        currentSessionId = null;
+        document.getElementById('btn-start-qr').classList.remove('hidden');
+        document.getElementById('btn-stop-qr').classList.add('hidden');
+        document.getElementById('countdown-box').classList.add('hidden');
+        document.getElementById('qrcode-container').innerHTML = '<p class="text-sm text-slate-400">กดปุ่ม "เริ่มเปิดเช็คชื่อ" ด้านล่าง</p>';
+      }
+
+      selectedCourseCode = document.getElementById('teacher-course-select').value;
+      updateCourseDisplayUI();
+      document.getElementById('live-scanned-count').textContent = '0';
+      document.getElementById('live-scanned-list').innerHTML = '<p class="text-sm text-slate-400 text-center py-12">ยังไม่มีนักศึกษาสแกนในคาบนี้</p>';
+      await loadTeacherDashboard();
+    }
 
     // สลับหน้าจอหลัก
     function switchView(viewName) {
@@ -474,6 +570,7 @@
         msg.textContent = data.message;
         details.classList.remove('hidden');
         details.innerHTML = `
+          <p><span class="text-slate-500">รายวิชา:</span> <strong>${data.student.courseCode} ${data.student.courseName || ''}</strong></p>
           <p><span class="text-slate-500">รหัสนักศึกษา:</span> <strong>${data.student.studentId}</strong></p>
           <p><span class="text-slate-500">ชื่อ-นามสกุล:</span> <strong>${data.student.fullName}</strong></p>
           <p><span class="text-slate-500">อีเมล:</span> ${data.student.email}</p>
@@ -481,6 +578,7 @@
           <p><span class="text-slate-500">สถานะ:</span> <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">${data.attStatus}</span></p>
         `;
         document.getElementById('student-search-email').value = data.student.email;
+        document.getElementById('student-course-select').value = data.student.courseCode;
       } else {
         retryBtn.classList.remove('hidden');
         icon.className = 'w-16 h-16 rounded-full mx-auto flex items-center justify-center bg-rose-100 text-rose-600';
@@ -501,18 +599,20 @@
     }
 
     // =========================================================================
-    // ส่วนที่ 2: รายงานผลการเข้าเรียนรายบุคคลของนักศึกษา
+    // ส่วนที่ 2: รายงานผลการเข้าเรียนรายบุคคลของนักศึกษา (แยกรายวิชา)
     // =========================================================================
     async function loadStudentReport() {
       const email = document.getElementById('student-search-email').value.trim();
+      const courseCode = document.getElementById('student-course-select').value;
       if (!email) return alert('กรุณากรอกอีเมล Gmail');
 
       const btn = document.getElementById('btn-search-student');
       btn.disabled = true;
-      btn.textContent = 'กำลังค้นหา...';
+      btn.textContent = 'กำลังโหลด...';
 
       try {
-        const res = await fetch(`${GAS_WEB_APP_URL}?action=getStudentReport&email=${encodeURIComponent(email)}`);
+        const url = `${GAS_WEB_APP_URL}?action=getStudentReport&email=${encodeURIComponent(email)}&courseCode=${encodeURIComponent(courseCode)}`;
+        const res = await fetch(url);
         const data = await res.json();
 
         if (data.status !== 'success') {
@@ -520,7 +620,16 @@
           return;
         }
 
+        // อัปเดต Dropdown เฉพาะรายวิชาที่นักศึกษาคนนี้ลงทะเบียนจริง
+        if (data.enrolledCourses && data.enrolledCourses.length > 0) {
+          const sel = document.getElementById('student-course-select');
+          sel.innerHTML = data.enrolledCourses.map(c =>
+            `<option value="${c.courseCode}" ${c.courseCode === data.student.courseCode ? 'selected' : ''}>${c.courseCode} - ${c.courseName}</option>`
+          ).join('');
+        }
+
         document.getElementById('student-report-content').classList.remove('hidden');
+        document.getElementById('st-rep-course').textContent = `${data.student.courseCode} ${data.student.courseName}`;
         document.getElementById('st-rep-name').textContent = data.student.fullName;
         document.getElementById('st-rep-id').textContent = `รหัสนักศึกษา: ${data.student.studentId} | ${data.student.email}`;
         
@@ -550,19 +659,20 @@
             </div>
           `;
         }).join('');
-        document.getElementById('st-rep-history-list').innerHTML = listHtml || '<p class="p-6 text-center text-sm text-slate-400">ยังไม่มีประวัติการเช็คชื่อ</p>';
+        document.getElementById('st-rep-history-list').innerHTML = listHtml || '<p class="p-6 text-center text-sm text-slate-400">ยังไม่มีประวัติการเช็คชื่อในรายวิชานี้</p>';
       } catch (err) {
         alert('ไม่สามารถดึงข้อมูลได้: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'ค้นหา';
+        btn.textContent = 'ดูข้อมูลการเข้าเรียน';
       }
     }
 
     // =========================================================================
-    // ส่วนที่ 3: ฝั่งอาจารย์ (สร้าง Dynamic QR อายุ 1 นาที + Dashboard)
+    // ส่วนที่ 3: ฝั่งอาจารย์ (สร้าง Dynamic QR อายุ 1 นาทีตามรายวิชา + Dashboard)
     // =========================================================================
     async function startLiveSession() {
+      if (!selectedCourseCode) return alert('กรุณาเลือกรายวิชาก่อนเปิดเช็คชื่อ');
       const btnStart = document.getElementById('btn-start-qr');
       btnStart.disabled = true;
       btnStart.textContent = 'กำลังสร้าง QR...';
@@ -571,18 +681,19 @@
         const res = await fetch(GAS_WEB_APP_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'startSession', courseCode: 'พล 013159' })
+          body: JSON.stringify({ action: 'startSession', courseCode: selectedCourseCode })
         });
         const data = await res.json();
         if (data.status === 'success') {
           currentSessionId = data.sessionId;
+          document.getElementById('live-total-students').textContent = data.totalEnrolled ?? '-';
           document.getElementById('btn-start-qr').classList.add('hidden');
           document.getElementById('btn-stop-qr').classList.remove('hidden');
           document.getElementById('countdown-box').classList.remove('hidden');
           document.getElementById('live-status-badge').textContent = 'กำลังเปิดรับเช็คชื่อ';
           document.getElementById('live-status-badge').className = 'text-xs font-semibold px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-md';
 
-          generateNewQRCode(data.sessionId, data.token);
+          generateNewQRCode(data.sessionId, data.token, selectedCourseCode);
           startCountdownLoop();
         } else {
           alert('ไม่สามารถเปิดคาบเรียนได้: ' + data.message);
@@ -596,13 +707,13 @@
       }
     }
 
-    function generateNewQRCode(sessionId, token) {
+    function generateNewQRCode(sessionId, token, courseCode) {
       const container = document.getElementById('qrcode-container');
       container.innerHTML = '';
       document.getElementById('current-token-label').textContent = token;
 
       const baseUrl = window.location.href.split('?')[0];
-      const qrUrl = `${baseUrl}?session=${encodeURIComponent(sessionId)}&token=${encodeURIComponent(token)}`;
+      const qrUrl = `${baseUrl}?course=${encodeURIComponent(courseCode)}&session=${encodeURIComponent(sessionId)}&token=${encodeURIComponent(token)}`;
 
       new QRCode(container, {
         text: qrUrl,
@@ -644,7 +755,10 @@
         const res = await fetch(`${GAS_WEB_APP_URL}?action=refreshToken&sessionId=${encodeURIComponent(currentSessionId)}`);
         const data = await res.json();
         if (data.status === 'success') {
-          generateNewQRCode(data.sessionId, data.token);
+          generateNewQRCode(data.sessionId, data.token, data.courseCode || selectedCourseCode);
+          if (data.totalEnrolled !== undefined) {
+            document.getElementById('live-total-students').textContent = data.totalEnrolled;
+          }
           renderLiveScannedList(data.scannedStudents || []);
         }
       } catch (err) {
@@ -695,7 +809,8 @@
 
     async function loadTeacherDashboard() {
       try {
-        const res = await fetch(`${GAS_WEB_APP_URL}?action=getDashboardData`);
+        const url = `${GAS_WEB_APP_URL}?action=getDashboardData&courseCode=${encodeURIComponent(selectedCourseCode)}`;
+        const res = await fetch(url);
         const data = await res.json();
 
         if (data.status !== 'success') return;
@@ -712,6 +827,10 @@
 
     function renderTeacherTable(students) {
       const tbody = document.getElementById('teacher-students-tbody');
+      if (students.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-400">ไม่พบรายชื่อนักศึกษาในรายวิชานี้</td></tr>';
+        return;
+      }
       tbody.innerHTML = students.map((s, idx) => `
         <tr class="hover:bg-slate-50">
           <td class="py-3 px-4 font-mono text-xs">${s.studentId}</td>
@@ -743,7 +862,7 @@
     function openStudentModal(idx) {
       const st = allStudentsCache[idx];
       document.getElementById('modal-st-name').textContent = st.fullName;
-      document.getElementById('modal-st-sub').textContent = `รหัส: ${st.studentId} | อีเมล: ${st.email}`;
+      document.getElementById('modal-st-sub').textContent = `รหัส: ${st.studentId} | อีเมล: ${st.email} | วิชา: ${st.courseCode}`;
       document.getElementById('modal-st-records').innerHTML = (st.records || []).map(r => `
         <div class="py-3 flex justify-between items-center">
           <div>
@@ -778,14 +897,14 @@
     }
 
     function exportToCSV() {
-      let csv = '\uFEFFรหัสนักศึกษา,ชื่อ-นามสกุล,อีเมล,มาเรียน,มาสาย,ขาดเรียน,เปอร์เซ็นต์เข้าเรียน\n';
+      let csv = '\uFEFFรหัสวิชา,รหัสนักศึกษา,ชื่อ-นามสกุล,อีเมล,มาเรียน,มาสาย,ขาดเรียน,เปอร์เซ็นต์เข้าเรียน\n';
       allStudentsCache.forEach(s => {
-        csv += `"${s.studentId}","${s.fullName}","${s.email}",${s.present},${s.late},${s.absent},${s.percentage}%\n`;
+        csv += `"${s.courseCode}","${s.studentId}","${s.fullName}","${s.email}",${s.present},${s.late},${s.absent},${s.percentage}%\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = 'รายงานการเข้าเรียน_พล013159.csv';
+      link.download = `รายงานการเข้าเรียน_${selectedCourseCode.replace(/\s+/g, '')}.csv`;
       link.click();
     }
   </script>
